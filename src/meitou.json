@@ -1,0 +1,11 @@
+{
+  "id": "dynamic-names",
+  "apiVersion": 4,
+  "version": "0.2.2",
+  "assemblies": [ "DynamicNames.dll" ],
+  "entry": "DynamicNames.DynamicNamesMod",
+  "dependencies": [
+    { "id": "unintrusive-character-titles", "version": ">=0.2.0", "optional": true }
+  ],
+  "gameVersion": ">=0.27.0"
+}

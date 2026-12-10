@@ -1,0 +1,2511 @@
+{
+  "schemaVersion": 1,
+  "packId": "kenshi-vanilla-base",
+  "packName": "Kenshi Dynamic Names — Base Pack",
+  "blocklist": [
+    "Beep",
+    "Ruka",
+    "Kang",
+    "Hobbs",
+    "Crumblejon",
+    "Hotlongs",
+    "Hamut",
+    "Miu",
+    "Green",
+    "Grey",
+    "Ray",
+    "Espher",
+    "Silvershade",
+    "Eyegore",
+    "Twomoon",
+    "Burn",
+    "Sadneil",
+    "Agnu",
+    "Cat-Lon",
+    "Tinfist",
+    "Iyo",
+    "Quin",
+    "Dack",
+    "Ponk",
+    "Stobe",
+    "Cross",
+    "Rhinobot",
+    "Screamer",
+    "Hat-12",
+    "Tengu",
+    "Longen",
+    "Nagata",
+    "Inaba",
+    "Yoshinaga",
+    "Sanda",
+    "Tsugi",
+    "Kana",
+    "Wada",
+    "Haga",
+    "Izumi",
+    "Yayoi",
+    "Buzan",
+    "Dimak",
+    "Yabuta",
+    "Seta",
+    "Valtena",
+    "Phoenix",
+    "Griffin",
+    "Simion",
+    "Moll",
+    "Digna",
+    "Pia",
+    "Reva",
+    "Ruben",
+    "Grace",
+    "Merin",
+    "Luquin",
+    "Soman",
+    "Valamon",
+    "Esata",
+    "Bayan",
+    "Mukai",
+    "Kral",
+    "Shager",
+    "Oron",
+    "Rane",
+    "Seto",
+    "Tora",
+    "Sinklyde",
+    "Ells",
+    "Flying Bull",
+    "Headshot",
+    "Horse",
+    "Ghost",
+    "Big Grim",
+    "Big Bo",
+    "Old Grey",
+    "Stubs",
+    "Momuso",
+    "Clunknad",
+    "Spanner",
+    "Wingwang",
+    "Chung",
+    "Riddly",
+    "Red",
+    "Cat",
+    "Knife",
+    "Bo",
+    "Arc",
+    "Rot",
+    "Shade",
+    "Savant",
+    "Gutterhead",
+    "Canhead",
+    "No-Face",
+    "Dust King",
+    "Bugmaster",
+    "Jaeger",
+    "Koin",
+    "Ohta",
+    "Shiro",
+    "Yamdu",
+    "Barm",
+    "Bard",
+    "Jewel",
+    "Shryke",
+    "Lumi",
+    "Gurgler",
+    "Elder",
+    "Poncho",
+    "Mina",
+    "Frenzy",
+    "Sander",
+    "Meow",
+    "Crumble",
+    "Oni",
+    "Big Al",
+    "Grayflayer",
+    "Jang",
+    "Infinite Wingwang",
+    "Green Finger",
+    "Blue Eyes",
+    "Armor King",
+    "Meat Lord",
+    "Grand Wizard",
+    "Gorrillo",
+    "Doctor Chung",
+    "Stubs Momuso",
+    "Cornelius",
+    "Chad",
+    "Chadwick",
+    "Headshot",
+    "Screamer the False"
+  ],
+  "categories": {
+    "wet": [
+      "Wet",
+      "Rain",
+      "Damp",
+      "Soggy",
+      "Drip",
+      "Mud",
+      "Mire",
+      "Bog",
+      "Puddle",
+      "Creek",
+      "Marsh"
+    ],
+    "dry": [
+      "Dry",
+      "Dust",
+      "Sand",
+      "Ash",
+      "Soot",
+      "Parched",
+      "Cinder",
+      "Crumb"
+    ],
+    "metal": [
+      "Iron",
+      "Steel",
+      "Rust",
+      "Tin",
+      "Brass",
+      "Copper",
+      "Slag",
+      "Scrap",
+      "Chain",
+      "Bolt",
+      "Rivet"
+    ],
+    "dark": [
+      "Dark",
+      "Dim",
+      "Black",
+      "Shade",
+      "Shadow",
+      "Gloom",
+      "Bleak",
+      "Grim",
+      "Night",
+      "Umbra"
+    ],
+    "bright": [
+      "Bright",
+      "Light",
+      "Sun",
+      "Glow",
+      "Ray",
+      "White",
+      "Pale",
+      "Amber"
+    ],
+    "colorRed": [
+      "Red",
+      "Blood",
+      "Crimson",
+      "Rust",
+      "Scarlet",
+      "Ochre",
+      "Pink"
+    ],
+    "stone": [
+      "Stone",
+      "Rock",
+      "Pebble",
+      "Clay",
+      "Silt",
+      "Chalk",
+      "Flint",
+      "Crag"
+    ],
+    "body": [
+      "Eye",
+      "Head",
+      "Jaw",
+      "Tooth",
+      "Claw",
+      "Bone",
+      "Gut",
+      "Hand",
+      "Foot",
+      "Leg",
+      "Horn",
+      "Fist",
+      "Skull"
+    ],
+    "sky": [
+      "Sky",
+      "Cloud",
+      "Moon",
+      "Sun",
+      "Star",
+      "Fog",
+      "Mist",
+      "Wind"
+    ],
+    "structure": [
+      "Wall",
+      "Roof",
+      "Floor",
+      "Door",
+      "Post",
+      "Beam",
+      "Pillar",
+      "Hut",
+      "Cage",
+      "Gate"
+    ]
+  },
+  "cultures": {
+    "drifter": {
+      "id": "drifter",
+      "displayName": "Human — Wasteland Drifter",
+      "pools": {
+        "wholeGiven": {
+          "female": [
+            "Maren",
+            "Tamsin",
+            "Sera",
+            "Tova",
+            "Kira",
+            "Nera",
+            "Bryn",
+            "Veda",
+            "Tessa",
+            "Jora",
+            "Wren",
+            "Lark",
+            "Sable",
+            "Mera",
+            "Rina",
+            "Kess",
+            "Nola",
+            "Faye",
+            "Corra",
+            "Della",
+            "Linna",
+            "Orla",
+            "Petra",
+            "Rona",
+            "Sena",
+            "Tara",
+            "Vina",
+            "Yara",
+            "Bess",
+            "Nessa"
+          ],
+          "male": [
+            "Corbin",
+            "Tarek",
+            "Halen",
+            "Voss",
+            "Dren",
+            "Bram",
+            "Nolan",
+            "Fenn",
+            "Milo",
+            "Orin",
+            "Vane",
+            "Dax",
+            "Hask",
+            "Rolen",
+            "Cade",
+            "Renn",
+            "Gale",
+            "Soren",
+            "Davin",
+            "Lyle",
+            "Hollis",
+            "Colt",
+            "Perrin",
+            "Arlo",
+            "Garr",
+            "Kael",
+            "Brin",
+            "Marek",
+            "Torin",
+            "Jace"
+          ],
+          "neutral": [
+            "Ash",
+            "Flint",
+            "Grit",
+            "Pike",
+            "Rowan",
+            "Slate",
+            "Tarn",
+            "Vex"
+          ]
+        },
+        "pre": [
+          "Hal",
+          "Cor",
+          "Mar",
+          "Tar",
+          "Brin",
+          "Dar",
+          "Kel",
+          "Ren",
+          "Sor",
+          "Val",
+          "Gar",
+          "Tor",
+          "Bel",
+          "Cal",
+          "Dor",
+          "Fen",
+          "Har",
+          "Jor",
+          "Lan",
+          "Mor",
+          "Nal",
+          "Par",
+          "Ral",
+          "Sel",
+          "Tal",
+          "Ver",
+          "Wen",
+          "Zan",
+          "Cas",
+          "Del",
+          "Gav",
+          "Kov",
+          "Lev",
+          "Nik",
+          "Rod",
+          "Trev"
+        ],
+        "suf": {
+          "female": [
+            "a",
+            "ia",
+            "in",
+            "en",
+            "ra",
+            "la",
+            "na",
+            "sa",
+            "ta",
+            "ma",
+            "va",
+            "el",
+            "is",
+            "yn",
+            "ora",
+            "ina",
+            "ela"
+          ],
+          "male": [
+            "en",
+            "in",
+            "an",
+            "on",
+            "ik",
+            "ek",
+            "or",
+            "ar",
+            "is",
+            "us",
+            "er",
+            "al",
+            "am",
+            "os",
+            "un",
+            "ev",
+            "od"
+          ],
+          "neutral": [
+            "o",
+            "i",
+            "ar",
+            "en",
+            "is",
+            "el"
+          ]
+        },
+        "nickHead": [
+          "Dust",
+          "Scrap",
+          "Rust",
+          "Flint",
+          "Stub",
+          "Grim",
+          "Ash",
+          "Soot",
+          "Crag",
+          "Grit",
+          "Salt",
+          "Char"
+        ],
+        "nickTail": [
+          "foot",
+          "jaw",
+          "hand",
+          "back",
+          "eye",
+          "tooth",
+          "knuckle",
+          "gut",
+          "bug",
+          "heel",
+          "neck",
+          "scar"
+        ]
+      },
+      "given": {
+        "patterns": [
+          {
+            "weight": 0.45,
+            "build": [
+              {
+                "draw": "wholeGiven"
+              }
+            ]
+          },
+          {
+            "weight": 0.45,
+            "build": [
+              {
+                "mashup": {
+                  "a": "pre",
+                  "b": "suf",
+                  "minLen": 4,
+                  "maxLen": 8
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.1,
+            "build": [
+              {
+                "compound": {
+                  "head": "nickHead",
+                  "tail": "nickTail",
+                  "collapse": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "blockedPairs": []
+    },
+    "unitedCities": {
+      "id": "unitedCities",
+      "displayName": "Human — United Cities",
+      "pools": {
+        "wholeGiven": {
+          "female": [
+            "Akiko",
+            "Chiyo",
+            "Fumiko",
+            "Haruna",
+            "Kaede",
+            "Kiyoko",
+            "Mariko",
+            "Misaki",
+            "Naoko",
+            "Natsuki",
+            "Reiko",
+            "Satsuki",
+            "Sayuri",
+            "Shizuka",
+            "Sumire",
+            "Tomoko",
+            "Yasuko",
+            "Yumiko",
+            "Ayame",
+            "Koharu",
+            "Midori",
+            "Suzume",
+            "Asuka",
+            "Hinata",
+            "Aoi",
+            "Hotaru",
+            "Kasumi",
+            "Mayumi",
+            "Noriko",
+            "Tamaki"
+          ],
+          "male": [
+            "Akira",
+            "Daichi",
+            "Goro",
+            "Haruto",
+            "Hideki",
+            "Isamu",
+            "Jiro",
+            "Kaito",
+            "Kenzo",
+            "Kojiro",
+            "Masaru",
+            "Noboru",
+            "Osamu",
+            "Raiden",
+            "Ryohei",
+            "Saburo",
+            "Shigeru",
+            "Tadao",
+            "Takeshi",
+            "Tatsuya",
+            "Tetsuo",
+            "Yasuo",
+            "Yukio",
+            "Zensuke",
+            "Hayato",
+            "Ichiro",
+            "Kazuki",
+            "Minoru",
+            "Renji",
+            "Shinji"
+          ],
+          "neutral": [
+            "Kaoru",
+            "Haru",
+            "Makoto",
+            "Ren",
+            "Sora",
+            "Yuki",
+            "Nao",
+            "Hinata"
+          ]
+        },
+        "sylA": [
+          "Ka",
+          "Ki",
+          "Ku",
+          "Ke",
+          "Ko",
+          "Sa",
+          "Shi",
+          "Su",
+          "Se",
+          "So",
+          "Ta",
+          "Chi",
+          "Tsu",
+          "Te",
+          "To",
+          "Na",
+          "Ni",
+          "Nu",
+          "No",
+          "Ha",
+          "Hi",
+          "Fu",
+          "Ho",
+          "Ma",
+          "Mi",
+          "Mu",
+          "Mo",
+          "Ya",
+          "Yu",
+          "Yo",
+          "Ra",
+          "Ri",
+          "Ro",
+          "Wa",
+          "A",
+          "I",
+          "U",
+          "O"
+        ],
+        "sylMid": [
+          "ka",
+          "ki",
+          "ku",
+          "ke",
+          "ko",
+          "ga",
+          "gi",
+          "gu",
+          "sa",
+          "shi",
+          "su",
+          "se",
+          "so",
+          "za",
+          "ji",
+          "ta",
+          "chi",
+          "tsu",
+          "to",
+          "da",
+          "na",
+          "ni",
+          "no",
+          "ha",
+          "hi",
+          "fu",
+          "ho",
+          "ba",
+          "ma",
+          "mi",
+          "mu",
+          "mo",
+          "ya",
+          "yu",
+          "yo",
+          "ra",
+          "ri",
+          "ru",
+          "re",
+          "ro",
+          "wa"
+        ],
+        "sylEnd": {
+          "female": [
+            "ko",
+            "mi",
+            "na",
+            "ka",
+            "yo",
+            "ri",
+            "no",
+            "ha",
+            "sa",
+            "ne",
+            "ho",
+            "ki",
+            "ma",
+            "ya",
+            "me",
+            "ra",
+            "ru",
+            "wa",
+            "zu",
+            "chi"
+          ],
+          "male": [
+            "to",
+            "ta",
+            "ro",
+            "ji",
+            "ki",
+            "o",
+            "ru",
+            "su",
+            "ma",
+            "ga",
+            "da",
+            "sa",
+            "hi",
+            "zo",
+            "ke",
+            "ya",
+            "no",
+            "mo",
+            "ha",
+            "shi"
+          ],
+          "neutral": [
+            "ra",
+            "na",
+            "ka",
+            "ri",
+            "to",
+            "mi",
+            "no",
+            "sa"
+          ]
+        }
+      },
+      "given": {
+        "patterns": [
+          {
+            "weight": 0.44,
+            "build": [
+              {
+                "mashup": {
+                  "a": "sylA",
+                  "mid": "sylMid",
+                  "b": "sylEnd",
+                  "harsh": false,
+                  "minLen": 5,
+                  "maxLen": 9
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.31,
+            "build": [
+              {
+                "mashup": {
+                  "a": "sylA",
+                  "b": "sylEnd",
+                  "harsh": false,
+                  "minLen": 4,
+                  "maxLen": 7
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.25,
+            "build": [
+              {
+                "draw": "wholeGiven"
+              }
+            ]
+          }
+        ]
+      },
+      "blockedPairs": []
+    },
+    "holyNation": {
+      "id": "holyNation",
+      "displayName": "Human — Holy Nation",
+      "pools": {
+        "wholeGiven": {
+          "female": [
+            "Abigal",
+            "Aurelia",
+            "Beren",
+            "Caelia",
+            "Cassia",
+            "Clara",
+            "Damaris",
+            "Eliana",
+            "Esther",
+            "Flavia",
+            "Hanna",
+            "Hester",
+            "Irena",
+            "Judith",
+            "Livia",
+            "Lydia",
+            "Magda",
+            "Martha",
+            "Miriam",
+            "Naomi",
+            "Oktavia",
+            "Prisca",
+            "Rachel",
+            "Sabina",
+            "Salome",
+            "Serena",
+            "Tabitha",
+            "Valeria",
+            "Verona",
+            "Vesta"
+          ],
+          "male": [
+            "Abner",
+            "Aelius",
+            "Albin",
+            "Anselm",
+            "August",
+            "Balthar",
+            "Baruch",
+            "Caleb",
+            "Cassian",
+            "Cyrus",
+            "Darius",
+            "Elias",
+            "Ephram",
+            "Fabian",
+            "Gideon",
+            "Hadrian",
+            "Ignat",
+            "Jabez",
+            "Joram",
+            "Josiah",
+            "Justus",
+            "Lazar",
+            "Lucian",
+            "Malachi",
+            "Marius",
+            "Matthias",
+            "Micah",
+            "Octav",
+            "Phineas",
+            "Quintus",
+            "Severin",
+            "Silas",
+            "Thaddeus",
+            "Tobias"
+          ],
+          "neutral": [
+            "Arden",
+            "Jude",
+            "Soren",
+            "Vesper",
+            "Shiloh"
+          ]
+        },
+        "pre": [
+          "Val",
+          "Set",
+          "Mar",
+          "Luc",
+          "Cas",
+          "Sab",
+          "Oct",
+          "Sev",
+          "Ael",
+          "Dor",
+          "Sol",
+          "Mal",
+          "Gid",
+          "Jor",
+          "Tob",
+          "Sil",
+          "Cal",
+          "Bar",
+          "Mir",
+          "Ser",
+          "Ver",
+          "Dom",
+          "Cor",
+          "Fab",
+          "Ign",
+          "Jus",
+          "Laz",
+          "Nat",
+          "Quint",
+          "Thad",
+          "Urb",
+          "Zac",
+          "Aul",
+          "Ben",
+          "Clem",
+          "Had"
+        ],
+        "suf": {
+          "female": [
+            "a",
+            "ia",
+            "ena",
+            "ina",
+            "ela",
+            "ara",
+            "is",
+            "ah",
+            "et",
+            "ea",
+            "una",
+            "ora",
+            "ita",
+            "ana",
+            "essa",
+            "ilia"
+          ],
+          "male": [
+            "en",
+            "us",
+            "an",
+            "on",
+            "ius",
+            "ian",
+            "as",
+            "ah",
+            "el",
+            "or",
+            "in",
+            "ar",
+            "am",
+            "es",
+            "os",
+            "at",
+            "ion"
+          ],
+          "neutral": [
+            "en",
+            "in",
+            "ar",
+            "el",
+            "is",
+            "an"
+          ]
+        }
+      },
+      "given": {
+        "patterns": [
+          {
+            "weight": 0.54,
+            "build": [
+              {
+                "draw": "wholeGiven"
+              }
+            ]
+          },
+          {
+            "weight": 0.46,
+            "build": [
+              {
+                "mashup": {
+                  "a": "pre",
+                  "b": "suf",
+                  "harsh": false,
+                  "minLen": 4,
+                  "maxLen": 8
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "blockedPairs": []
+    },
+    "shek": {
+      "id": "shek",
+      "displayName": "Shek",
+      "pools": {
+        "wholeGiven": {
+          "female": [
+            "Brika",
+            "Dasha",
+            "Gora",
+            "Kala",
+            "Kora",
+            "Maka",
+            "Nara",
+            "Rasha",
+            "Shaka",
+            "Skara",
+            "Taka",
+            "Vara",
+            "Zara",
+            "Zoka",
+            "Draka",
+            "Krota",
+            "Mogra",
+            "Shora",
+            "Thara",
+            "Voka",
+            "Gasha",
+            "Rota",
+            "Braka",
+            "Khara",
+            "Orka",
+            "Tasha",
+            "Krada",
+            "Mora",
+            "Zasha",
+            "Noka"
+          ],
+          "male": [
+            "Brog",
+            "Drok",
+            "Gorg",
+            "Grak",
+            "Karg",
+            "Khon",
+            "Krok",
+            "Morg",
+            "Norg",
+            "Orak",
+            "Rakh",
+            "Rogg",
+            "Shok",
+            "Skor",
+            "Targ",
+            "Thok",
+            "Torg",
+            "Vorg",
+            "Zarg",
+            "Drak",
+            "Khor",
+            "Mrok",
+            "Brak",
+            "Ghar",
+            "Khar",
+            "Mek",
+            "Rokh",
+            "Sark",
+            "Trok",
+            "Zhor"
+          ],
+          "neutral": [
+            "Krag",
+            "Ruk",
+            "Skor",
+            "Targ",
+            "Zok",
+            "Drak"
+          ]
+        },
+        "pre": [
+          "Ka",
+          "Ko",
+          "Ku",
+          "Ga",
+          "Go",
+          "Gu",
+          "Ra",
+          "Ro",
+          "Ru",
+          "Ta",
+          "To",
+          "Tu",
+          "Sha",
+          "Sho",
+          "Shu",
+          "Kra",
+          "Kro",
+          "Kru",
+          "Gra",
+          "Gro",
+          "Gru",
+          "Bra",
+          "Bro",
+          "Dra",
+          "Dro",
+          "Ba",
+          "Bo",
+          "Da",
+          "Do",
+          "Ma",
+          "Mo",
+          "Va",
+          "Vo",
+          "Za",
+          "Zo",
+          "Na",
+          "No",
+          "Ska",
+          "Sko",
+          "Kha",
+          "Kho",
+          "Tha",
+          "Tho",
+          "Or",
+          "Ur"
+        ],
+        "suf": {
+          "female": [
+            "ka",
+            "ga",
+            "ra",
+            "ta",
+            "na",
+            "sha",
+            "za",
+            "da",
+            "ma",
+            "va",
+            "la",
+            "sa",
+            "kha",
+            "gra",
+            "tra",
+            "rka",
+            "ska",
+            "rra"
+          ],
+          "male": [
+            "k",
+            "g",
+            "r",
+            "n",
+            "t",
+            "sh",
+            "ng",
+            "rg",
+            "rk",
+            "an",
+            "on",
+            "un",
+            "ar",
+            "or",
+            "ur",
+            "ak",
+            "ok",
+            "uk",
+            "ag",
+            "og",
+            "ug",
+            "at",
+            "ot",
+            "ash",
+            "osh",
+            "gar",
+            "kar",
+            "gor",
+            "kor",
+            "tar"
+          ],
+          "neutral": [
+            "k",
+            "r",
+            "g",
+            "sh",
+            "ar",
+            "or",
+            "ak",
+            "ok",
+            "ra",
+            "ka"
+          ]
+        },
+        "martialHead": [
+          "Iron",
+          "Stone",
+          "Bone",
+          "Red",
+          "Black",
+          "Grim",
+          "Hard",
+          "Cold",
+          "Crag",
+          "Flint",
+          "Scar",
+          "Storm",
+          "Heavy",
+          "Ash"
+        ],
+        "martialTail": [
+          "horn",
+          "breaker",
+          "hide",
+          "scar",
+          "jaw",
+          "tooth",
+          "tusk",
+          "fist",
+          "skull",
+          "back",
+          "crusher",
+          "rend",
+          "maw",
+          "fang",
+          "spine"
+        ]
+      },
+      "given": {
+        "patterns": [
+          {
+            "weight": 0.62,
+            "build": [
+              {
+                "mashup": {
+                  "a": "pre",
+                  "b": "suf",
+                  "harsh": true,
+                  "minLen": 3,
+                  "maxLen": 8
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.3,
+            "build": [
+              {
+                "draw": "wholeGiven"
+              }
+            ]
+          },
+          {
+            "weight": 0.08,
+            "build": [
+              {
+                "compound": {
+                  "head": "martialHead",
+                  "tail": "martialTail",
+                  "collapse": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "blockedPairs": [
+        [
+          "Flying",
+          "bull"
+        ],
+        [
+          "Head",
+          "shot"
+        ]
+      ]
+    },
+    "hiver": {
+      "id": "hiver",
+      "displayName": "Hiver — Hiveless / Base",
+      "pools": {
+        "sightNoun": [
+          "Puddle",
+          "Moss",
+          "Reed",
+          "Lamp",
+          "Tube",
+          "Rivet",
+          "Shell",
+          "Clay",
+          "Pipe",
+          "Spore",
+          "Beam",
+          "Pillar",
+          "Pebble",
+          "Twig",
+          "Grate",
+          "Pulp",
+          "Latch",
+          "Bulb",
+          "Stalk",
+          "Thorn",
+          "Moth",
+          "Husk",
+          "Crumb",
+          "Shard",
+          "Silt",
+          "Crack",
+          "Vent",
+          "Wire",
+          "Bucket",
+          "Trough",
+          "Post",
+          "Chalk",
+          "Rust",
+          "Fog",
+          "Mist",
+          "Dust",
+          "Spoke",
+          "Knob",
+          "Hinge",
+          "Plank",
+          "Scum",
+          "Pith",
+          "Snail",
+          "Beetle",
+          "Mite",
+          "Pupa",
+          "Jar",
+          "Hook"
+        ],
+        "sightHead": [
+          "Wet",
+          "Red",
+          "Dim",
+          "Bright",
+          "Warm",
+          "Cold",
+          "Tall",
+          "Flat",
+          "Long",
+          "Short",
+          "Soft",
+          "Hard",
+          "Drip",
+          "Dark",
+          "Pale",
+          "Rust",
+          "Dry",
+          "High",
+          "Low",
+          "Round",
+          "Sharp",
+          "Blue",
+          "Green",
+          "Grey",
+          "Yellow",
+          "Brown",
+          "White",
+          "Black",
+          "Two",
+          "Three",
+          "Half",
+          "Bent",
+          "Loose",
+          "Slick",
+          "Thick",
+          "Thin",
+          "Big",
+          "Small",
+          "Sour",
+          "Hollow"
+        ],
+        "sightTail": [
+          "wall",
+          "sky",
+          "root",
+          "bug",
+          "stone",
+          "tube",
+          "pipe",
+          "lamp",
+          "mud",
+          "clay",
+          "roof",
+          "floor",
+          "door",
+          "hole",
+          "light",
+          "shade",
+          "cloud",
+          "rain",
+          "moss",
+          "reed",
+          "shell",
+          "rock",
+          "stick",
+          "post",
+          "beam",
+          "vent",
+          "grate",
+          "wire",
+          "puddle",
+          "pool",
+          "leg",
+          "claw",
+          "eye",
+          "head",
+          "wing",
+          "horn",
+          "tooth",
+          "bone",
+          "bark",
+          "leaf",
+          "stem",
+          "pod",
+          "pot",
+          "box",
+          "vat",
+          "tank",
+          "nail",
+          "bolt",
+          "cog",
+          "dust",
+          "ash",
+          "fog",
+          "mist",
+          "moon",
+          "sun",
+          "star",
+          "hill"
+        ],
+        "blipWhole": [
+          "Chirp",
+          "Click",
+          "Tick",
+          "Plop",
+          "Buzz",
+          "Hiss",
+          "Pip",
+          "Zit",
+          "Kip",
+          "Tuck",
+          "Bip",
+          "Nub",
+          "Puck",
+          "Snip",
+          "Tock",
+          "Blink"
+        ],
+        "blipPre": [
+          "Bip",
+          "Bop",
+          "Zik",
+          "Tsk",
+          "Chik",
+          "Esp",
+          "Kik",
+          "Pik",
+          "Tup",
+          "Vek",
+          "Zup",
+          "Nuk",
+          "Skik",
+          "Plip",
+          "Drit",
+          "Klip",
+          "Fip",
+          "Gik"
+        ],
+        "blipSuf": [
+          "er",
+          "ik",
+          "ip",
+          "ak",
+          "et",
+          "op",
+          "un",
+          "ek",
+          "in",
+          "ol",
+          "is",
+          "at"
+        ]
+      },
+      "given": {
+        "patterns": [
+          {
+            "weight": 0.45,
+            "build": [
+              {
+                "draw": "sightNoun"
+              }
+            ]
+          },
+          {
+            "weight": 0.43,
+            "build": [
+              {
+                "compound": {
+                  "head": "sightHead",
+                  "tail": "sightTail",
+                  "collapse": true
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.07,
+            "build": [
+              {
+                "draw": "blipWhole"
+              }
+            ]
+          },
+          {
+            "weight": 0.05,
+            "build": [
+              {
+                "mashup": {
+                  "a": "blipPre",
+                  "b": "blipSuf",
+                  "harsh": true,
+                  "minLen": 3,
+                  "maxLen": 7
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "blockedPairs": [
+        [
+          "Two",
+          "moon"
+        ],
+        [
+          "Eye",
+          "gore"
+        ],
+        [
+          "Silver",
+          "shade"
+        ],
+        [
+          "Wet",
+          "rain"
+        ],
+        [
+          "Dry",
+          "dust"
+        ],
+        [
+          "Rust",
+          "iron"
+        ],
+        [
+          "Dark",
+          "shade"
+        ]
+      ]
+    },
+    "westernHive": {
+      "id": "westernHive",
+      "displayName": "Hiver — Western Hive",
+      "extends": "hiver",
+      "poolsAdd": {
+        "sightNoun": [
+          "Lantern",
+          "Toad",
+          "Bog",
+          "Fungus",
+          "Mire",
+          "Gourd",
+          "Wick",
+          "Pail",
+          "Beak",
+          "Creek",
+          "Sedge"
+        ],
+        "sightHead": [
+          "Amber",
+          "Rain",
+          "Soggy",
+          "Damp",
+          "Ochre",
+          "Marsh",
+          "Orange"
+        ],
+        "sightTail": [
+          "lantern",
+          "hut",
+          "bog",
+          "creek",
+          "beak",
+          "fungus",
+          "mire",
+          "drip"
+        ]
+      }
+    },
+    "southernHive": {
+      "id": "southernHive",
+      "displayName": "Hiver — Southern Hive",
+      "extends": "hiver",
+      "poolsAdd": {
+        "sightNoun": [
+          "Cage",
+          "Girder",
+          "Spike",
+          "Chain",
+          "Cinder",
+          "Slag",
+          "Clamp",
+          "Tongs",
+          "Gash",
+          "Sump",
+          "Sledge"
+        ],
+        "sightHead": [
+          "Pink",
+          "Iron",
+          "Grim",
+          "Bleak",
+          "Blood",
+          "Ash",
+          "Steel",
+          "Spiked",
+          "Soot"
+        ],
+        "sightTail": [
+          "iron",
+          "cage",
+          "spike",
+          "chain",
+          "slag",
+          "girder",
+          "clamp",
+          "bar",
+          "pit",
+          "gore",
+          "scar"
+        ]
+      },
+      "blockedPairs": [
+        [
+          "Red",
+          "blood"
+        ],
+        [
+          "Iron",
+          "steel"
+        ]
+      ]
+    },
+    "skeleton": {
+      "id": "skeleton",
+      "displayName": "Skeleton",
+      "pools": {
+        "codePre": [
+          "Kor",
+          "Tal",
+          "Vek",
+          "Kel",
+          "Tor",
+          "Sov",
+          "Ren",
+          "Mar",
+          "Sol",
+          "Vor",
+          "Ket",
+          "Dal",
+          "Sar",
+          "Nex",
+          "Bel",
+          "Cal",
+          "Fen",
+          "Gar",
+          "Hal",
+          "Jek",
+          "Lor",
+          "Mor",
+          "Nul",
+          "Orr",
+          "Pax",
+          "Rel",
+          "Sen",
+          "Var",
+          "Zed",
+          "Arx",
+          "Bit",
+          "Cog",
+          "Hek",
+          "Ion",
+          "Lat",
+          "Mod",
+          "Nod",
+          "Opt",
+          "Pin",
+          "Rad",
+          "Sig",
+          "Tek",
+          "Val",
+          "Bex",
+          "Qor"
+        ],
+        "codeSuf": [
+          "Ven",
+          "Ryn",
+          "Dor",
+          "Lon",
+          "Sol",
+          "Vor",
+          "Ket",
+          "Mar",
+          "Tel",
+          "Ren",
+          "Kor",
+          "Dal",
+          "Sar",
+          "Bel",
+          "Tor",
+          "Vex",
+          "Sen",
+          "Orr",
+          "Nul",
+          "Pax",
+          "Tek",
+          "Var",
+          "Zed",
+          "Mod",
+          "Rel",
+          "Tal",
+          "Cal",
+          "Arx",
+          "Nox",
+          "Rix"
+        ],
+        "codeNum": [
+          "01",
+          "02",
+          "04",
+          "07",
+          "09",
+          "11",
+          "14",
+          "16",
+          "18",
+          "21",
+          "24",
+          "27",
+          "30",
+          "32",
+          "36",
+          "40",
+          "44",
+          "48",
+          "51",
+          "55",
+          "60",
+          "64",
+          "71",
+          "78",
+          "84",
+          "88",
+          "90",
+          "99",
+          "IV",
+          "VI",
+          "IX",
+          "X"
+        ],
+        "clippedWhole": [
+          "Aro",
+          "Bex",
+          "Clek",
+          "Dax",
+          "Eko",
+          "Fex",
+          "Glek",
+          "Hok",
+          "Iko",
+          "Jek",
+          "Klo",
+          "Lox",
+          "Mek",
+          "Nox",
+          "Oko",
+          "Pex",
+          "Qor",
+          "Rix",
+          "Sko",
+          "Tix",
+          "Ulo",
+          "Vex",
+          "Wek",
+          "Xol",
+          "Yor",
+          "Zek",
+          "Bolk",
+          "Crik",
+          "Fonk",
+          "Klink",
+          "Skek",
+          "Tolk",
+          "Dink",
+          "Kren",
+          "Nok",
+          "Tork"
+        ],
+        "clipPre": [
+          "Io",
+          "Qi",
+          "Da",
+          "Po",
+          "Ag",
+          "St",
+          "Ko",
+          "Ve",
+          "Ta",
+          "Re",
+          "So",
+          "Ma",
+          "Ni",
+          "Lu",
+          "Ze",
+          "Or",
+          "Ka",
+          "Bi"
+        ],
+        "clipSuf": [
+          "n",
+          "k",
+          "x",
+          "t",
+          "m",
+          "r",
+          "l",
+          "on",
+          "ak",
+          "ek",
+          "ik",
+          "ok",
+          "uk",
+          "en",
+          "in",
+          "un",
+          "be",
+          "nu",
+          "ck",
+          "nk"
+        ],
+        "indHead": [
+          "Tin",
+          "Rust",
+          "Iron",
+          "Scrap",
+          "Ash",
+          "Cold",
+          "Soot",
+          "Bolt",
+          "Coil",
+          "Gear",
+          "Weld",
+          "Cinder",
+          "Grind",
+          "Latch",
+          "Spark"
+        ],
+        "indTail": [
+          "fist",
+          "jaw",
+          "frame",
+          "plate",
+          "joint",
+          "head",
+          "hand",
+          "shell",
+          "core",
+          "hull",
+          "limb",
+          "gear",
+          "pin",
+          "rib",
+          "eye"
+        ],
+        "indSingle": [
+          "Weld",
+          "Fuse",
+          "Clamp",
+          "Latch",
+          "Rivet",
+          "Slag",
+          "Grind",
+          "Char",
+          "Anvil",
+          "Cinder",
+          "Piston",
+          "Servo",
+          "Pinion",
+          "Axle",
+          "Toggle",
+          "Baffle"
+        ]
+      },
+      "given": {
+        "patterns": [
+          {
+            "weight": 0.15,
+            "build": [
+              {
+                "affix": {
+                  "a": "codePre",
+                  "b": "codeSuf",
+                  "sep": "-",
+                  "keepCase": true
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.15,
+            "build": [
+              {
+                "affix": {
+                  "a": "codePre",
+                  "b": "codeNum",
+                  "sep": "-",
+                  "keepCase": true
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.22,
+            "build": [
+              {
+                "draw": "clippedWhole"
+              }
+            ]
+          },
+          {
+            "weight": 0.16,
+            "build": [
+              {
+                "mashup": {
+                  "a": "clipPre",
+                  "b": "clipSuf",
+                  "harsh": true,
+                  "minLen": 3,
+                  "maxLen": 6
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.2,
+            "build": [
+              {
+                "compound": {
+                  "head": "indHead",
+                  "tail": "indTail",
+                  "collapse": true
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.12,
+            "build": [
+              {
+                "draw": "indSingle"
+              }
+            ]
+          }
+        ]
+      },
+      "blockedPairs": [
+        [
+          "Tin",
+          "fist"
+        ],
+        [
+          "Cat",
+          "lon"
+        ],
+        [
+          "Hat",
+          "12"
+        ],
+        [
+          "Rhino",
+          "bot"
+        ]
+      ]
+    }
+  },
+  "modifiers": {
+    "outlaw": {
+      "id": "outlaw",
+      "displayName": "Outlaw / Bandit",
+      "poolsAdd": {
+        "slangHead": [
+          "Crumble",
+          "Gutter",
+          "Hot",
+          "Grub",
+          "Stink",
+          "Rotten",
+          "Busted",
+          "Snaggle",
+          "Maggot",
+          "Scrap",
+          "Soot",
+          "Crust",
+          "Gristle",
+          "Rattle",
+          "Scab",
+          "Flap",
+          "Pox",
+          "Muck",
+          "Slag",
+          "Bile"
+        ],
+        "slangTail": [
+          "longs",
+          "head",
+          "gut",
+          "tooth",
+          "flap",
+          "knuckle",
+          "shanks",
+          "face",
+          "toes",
+          "jaw",
+          "snout",
+          "fingers",
+          "belly",
+          "rot",
+          "ears",
+          "boots",
+          "back",
+          "bug",
+          "rag"
+        ],
+        "outlawWhole": [
+          "Knuckles",
+          "Shank",
+          "Weasel",
+          "Guts",
+          "Splinter",
+          "Ratchet",
+          "Vulture",
+          "Maggot",
+          "Crowbar",
+          "Scraps"
+        ]
+      },
+      "givenAdd": {
+        "patterns": [
+          {
+            "weight": 0.14,
+            "build": [
+              {
+                "compound": {
+                  "head": "slangHead",
+                  "tail": "slangTail",
+                  "collapse": true
+                }
+              }
+            ]
+          },
+          {
+            "weight": 0.04,
+            "build": [
+              {
+                "draw": "outlawWhole"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "swamper": {
+      "id": "swamper",
+      "displayName": "Swamper",
+      "poolsAdd": {
+        "swampPrefix": [
+          "Big",
+          "Old",
+          "Mad",
+          "Slick"
+        ],
+        "swampHead": [
+          "Mire",
+          "Bog",
+          "Mud",
+          "Swamp",
+          "Hemp",
+          "Moss",
+          "Toad",
+          "Reed",
+          "Silt",
+          "Rot"
+        ],
+        "swampTail": [
+          "foot",
+          "jaw",
+          "lung",
+          "boot",
+          "hand",
+          "rat",
+          "eye",
+          "skin",
+          "head",
+          "tooth"
+        ]
+      },
+      "givenAdd": {
+        "patterns": [
+          {
+            "weight": 0.22,
+            "build": [
+              {
+                "draw": "swampPrefix"
+              },
+              {
+                "literal": " "
+              },
+              {
+                "sub": "base"
+              }
+            ]
+          },
+          {
+            "weight": 0.1,
+            "build": [
+              {
+                "compound": {
+                  "head": "swampHead",
+                  "tail": "swampTail",
+                  "collapse": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "slave": {
+      "id": "slave",
+      "displayName": "Slave",
+      "poolsAdd": {
+        "slaveWhole": [
+          "Shackle",
+          "Tag",
+          "Chain",
+          "Scrap",
+          "Dreg",
+          "Cinder",
+          "Rags",
+          "Dust",
+          "Soot",
+          "Mule",
+          "Tether",
+          "Chalk"
+        ],
+        "slaveOld": [
+          "Old"
+        ]
+      },
+      "givenAdd": {
+        "patterns": [
+          {
+            "weight": 0.12,
+            "build": [
+              {
+                "draw": "slaveWhole"
+              }
+            ]
+          },
+          {
+            "weight": 0.05,
+            "build": [
+              {
+                "draw": "slaveOld"
+              },
+              {
+                "literal": " "
+              },
+              {
+                "sub": "base"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "noble": {
+      "id": "noble",
+      "displayName": "Noble",
+      "poolsAdd": {
+        "nobleTitle": {
+          "male": [
+            "Lord"
+          ],
+          "female": [
+            "Lady"
+          ]
+        }
+      },
+      "givenAdd": {
+        "patterns": [
+          {
+            "weight": 4,
+            "asTitle": true,
+            "build": [
+              {
+                "draw": "nobleTitle"
+              },
+              {
+                "literal": " "
+              },
+              {
+                "sub": "base"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "veteran": {
+      "id": "veteran",
+      "displayName": "Veteran / Boss Epithet",
+      "poolsAdd": {
+        "epThe": [
+          "Giant",
+          "Mountain",
+          "Iron",
+          "Unbroken",
+          "Scarred",
+          "Grim",
+          "Pale",
+          "Hound",
+          "Crimson",
+          "Silent",
+          "Butcher",
+          "Hollow"
+        ],
+        "epPlace": [
+          "Sands",
+          "Ash",
+          "Crater",
+          "Wastes",
+          "Fog",
+          "Flood",
+          "Dunes",
+          "Hook",
+          "Pit"
+        ]
+      },
+      "givenAdd": {
+        "patterns": [
+          {
+            "weight": 1.1,
+            "asTitle": true,
+            "build": [
+              {
+                "sub": "base"
+              },
+              {
+                "literal": " the "
+              },
+              {
+                "draw": "epThe"
+              }
+            ]
+          },
+          {
+            "weight": 0.75,
+            "asTitle": true,
+            "build": [
+              {
+                "sub": "base"
+              },
+              {
+                "literal": " of the "
+              },
+              {
+                "draw": "epPlace"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "routing": {
+    "defaultCulture": "drifter",
+    "defaultRaceGroup": "human",
+    "raceExact": {
+      "Greenlander": {
+        "culture": "drifter",
+        "raceGroup": "human"
+      },
+      "Scorchlander": {
+        "culture": "drifter",
+        "raceGroup": "human"
+      },
+      "Shek": {
+        "culture": "shek",
+        "raceGroup": "shek"
+      },
+      "Hive Worker Drone": {
+        "culture": "hiver",
+        "raceGroup": "hiver"
+      },
+      "Hive Soldier Drone": {
+        "culture": "hiver",
+        "raceGroup": "hiver"
+      },
+      "Hive Prince": {
+        "culture": "hiver",
+        "raceGroup": "hiver"
+      },
+      "Southern Hive Worker": {
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
+      "Southern Hive Soldier": {
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
+      "Skeleton": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "Soldierbot": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "P4 Unit": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      }
+    },
+    "raceKeywords": [
+      {
+        "match": [
+          "southern hive"
+        ],
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
+      {
+        "match": [
+          "western hive"
+        ],
+        "culture": "westernHive",
+        "raceGroup": "hiver"
+      },
+      {
+        "match": [
+          "shek"
+        ],
+        "culture": "shek",
+        "raceGroup": "shek"
+      },
+      {
+        "match": [
+          "hive",
+          "drone",
+          "prince",
+          "praetorian"
+        ],
+        "culture": "hiver",
+        "raceGroup": "hiver"
+      },
+      {
+        "match": [
+          "skeleton",
+          "bot",
+          "mk",
+          "unit",
+          "mech",
+          "android"
+        ],
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      }
+    ],
+    "factionExact": {
+      "United Cities": {
+        "humanBase": "unitedCities",
+        "mods": []
+      },
+      "Traders Guild": {
+        "humanBase": "unitedCities",
+        "mods": []
+      },
+      "Noble Circle": {
+        "humanBase": "unitedCities",
+        "mods": [
+          "noble"
+        ]
+      },
+      "Slave Traders": {
+        "humanBase": "unitedCities",
+        "mods": []
+      },
+      "Shinobi Thieves": {
+        "humanBase": "unitedCities",
+        "mods": []
+      },
+      "Holy Nation": {
+        "humanBase": "holyNation",
+        "mods": []
+      },
+      "Flotsam Ninjas": {
+        "humanBase": "holyNation",
+        "mods": []
+      },
+      "Holy Nation Outlaws": {
+        "humanBase": "holyNation",
+        "mods": [
+          "outlaw"
+        ]
+      },
+      "Shek Kingdom": {
+        "mods": []
+      },
+      "Western Hive": {
+        "hiveBase": "westernHive",
+        "mods": []
+      },
+      "Southern Hive": {
+        "hiveBase": "southernHive",
+        "mods": []
+      },
+      "Swampers": {
+        "mods": [
+          "swamper"
+        ]
+      },
+      "Hounds": {
+        "mods": [
+          "swamper"
+        ]
+      },
+      "Dust Bandits": {
+        "mods": [
+          "outlaw"
+        ]
+      },
+      "Starving Bandits": {
+        "mods": [
+          "outlaw"
+        ]
+      },
+      "Reavers": {
+        "mods": [
+          "outlaw"
+        ]
+      },
+      "Tech Hunters": {
+        "mods": []
+      },
+      "Escaped Slaves": {
+        "mods": [
+          "slave"
+        ]
+      },
+      "Anti-Slavers": {
+        "mods": []
+      }
+    },
+    "factionKeywords": [
+      {
+        "match": [
+          "noble",
+          "lord",
+          "emperor"
+        ],
+        "humanBase": "unitedCities",
+        "mods": [
+          "noble"
+        ]
+      },
+      {
+        "match": [
+          "samurai",
+          "empire",
+          "united",
+          "shinobi",
+          "trader",
+          "guild"
+        ],
+        "humanBase": "unitedCities",
+        "mods": []
+      },
+      {
+        "match": [
+          "holy",
+          "okran",
+          "paladin",
+          "inquisit",
+          "flotsam",
+          "phoenix"
+        ],
+        "humanBase": "holyNation",
+        "mods": []
+      },
+      {
+        "match": [
+          "southern hive"
+        ],
+        "hiveBase": "southernHive",
+        "mods": []
+      },
+      {
+        "match": [
+          "western hive"
+        ],
+        "hiveBase": "westernHive",
+        "mods": []
+      },
+      {
+        "match": [
+          "swamp",
+          "hound",
+          "bog",
+          "mire"
+        ],
+        "mods": [
+          "swamper"
+        ]
+      },
+      {
+        "match": [
+          "bandit",
+          "raider",
+          "reaver",
+          "outlaw",
+          "pirate",
+          "cannibal",
+          "looter",
+          "thief"
+        ],
+        "mods": [
+          "outlaw"
+        ]
+      },
+      {
+        "match": [
+          "slave",
+          "thrall",
+          "prisoner",
+          "captive"
+        ],
+        "mods": [
+          "slave"
+        ]
+      }
+    ]
+  }
+}
