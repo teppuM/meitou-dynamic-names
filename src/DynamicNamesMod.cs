@@ -376,12 +376,28 @@ sealed class DynamicNamesSystem(
         }
     }
 
+    static readonly System.Reflection.PropertyInfo? s_worldPlayers =
+        typeof(World).GetProperty("Players", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+    static readonly System.Reflection.MethodInfo? s_rosterOf =
+        s_worldPlayers?.PropertyType.GetMethod("Of", [typeof(int)]);
+    static readonly System.Reflection.PropertyInfo? s_pfExists =
+        typeof(World).Assembly.GetType("Meitou.Simulation.Player.PlayerFaction")?.GetProperty("Exists");
+
+    static bool IsHumanFaction(World world, int factionIndex)
+    {
+        if (factionIndex < 0 || s_worldPlayers is null || s_rosterOf is null || s_pfExists is null) return false;
+        var roster = s_worldPlayers.GetValue(world);
+        if (roster is null) return false;
+        var pf = s_rosterOf.Invoke(roster, [factionIndex]);
+        return pf is not null && s_pfExists.GetValue(pf) is true;
+    }
+
     bool ShouldRename(World world, CharacterCold cold, out GameRecord? record)
     {
         record = null;
-        // Never rename player characters or anyone in the player's faction (protects custom starts, existing saves, and imports).
+        // Never rename player characters or anyone in any human player faction (protects custom starts, existing saves, imports, and Free Clans).
         int playerFaction = world.Player.Faction >= 0 ? world.Player.Faction : population.PlayerFaction;
-        if (cold.IsPlayer || (playerFaction >= 0 && cold.Faction == playerFaction))
+        if (cold.IsPlayer || (playerFaction >= 0 && cold.Faction == playerFaction) || IsHumanFaction(world, cold.Faction))
             return false;
 
         if (cold.Fighter?.IsAnimal == true || cold.Appearance?.Animal is not null)
