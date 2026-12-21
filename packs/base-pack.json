@@ -2248,7 +2248,15 @@
         "culture": "drifter",
         "raceGroup": "human"
       },
+      "17-gamedata.quack": {
+        "culture": "drifter",
+        "raceGroup": "human"
+      },
       "Scorchlander": {
+        "culture": "drifter",
+        "raceGroup": "human"
+      },
+      "18019-gamedata.base": {
         "culture": "drifter",
         "raceGroup": "human"
       },
@@ -2256,7 +2264,15 @@
         "culture": "shek",
         "raceGroup": "shek"
       },
+      "5276-chareditor.mod": {
+        "culture": "shek",
+        "raceGroup": "shek"
+      },
       "Hive Worker Drone": {
+        "culture": "hiver",
+        "raceGroup": "hiver"
+      },
+      "18960-gamedata.base": {
         "culture": "hiver",
         "raceGroup": "hiver"
       },
@@ -2264,7 +2280,15 @@
         "culture": "hiver",
         "raceGroup": "hiver"
       },
+      "18961-gamedata.base": {
+        "culture": "hiver",
+        "raceGroup": "hiver"
+      },
       "Hive Prince": {
+        "culture": "hiver",
+        "raceGroup": "hiver"
+      },
+      "5346-stick_people.mod": {
         "culture": "hiver",
         "raceGroup": "hiver"
       },
@@ -2272,7 +2296,31 @@
         "culture": "southernHive",
         "raceGroup": "hiver"
       },
+      "Hive Worker Drone South Hive": {
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
+      "57772-Newwworld.mod": {
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
       "Southern Hive Soldier": {
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
+      "Hive Soldier Drone South Hive": {
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
+      "57771-Newwworld.mod": {
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
+      "Hive Prince South Hive": {
+        "culture": "southernHive",
+        "raceGroup": "hiver"
+      },
+      "57770-Newwworld.mod": {
         "culture": "southernHive",
         "raceGroup": "hiver"
       },
@@ -2280,11 +2328,55 @@
         "culture": "skeleton",
         "raceGroup": "skeleton"
       },
+      "17946-stick_people.mod": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
       "Soldierbot": {
         "culture": "skeleton",
         "raceGroup": "skeleton"
       },
+      "57782-Newwworld.mod": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
       "P4 Unit": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "57778-Newwworld.mod": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "Screamer MkI": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "57774-Newwworld.mod": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "Skeleton Log-Head MKII": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "66529-Newwworld.mod": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "Skeleton P4MkII": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "65266-Newwworld.mod": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "Skeleton MKII Screamer": {
+        "culture": "skeleton",
+        "raceGroup": "skeleton"
+      },
+      "1533504-Newwworld.mod": {
         "culture": "skeleton",
         "raceGroup": "skeleton"
       }
@@ -2292,7 +2384,8 @@
     "raceKeywords": [
       {
         "match": [
-          "southern hive"
+          "southern hive",
+          "south hive"
         ],
         "culture": "southernHive",
         "raceGroup": "hiver"
@@ -2339,7 +2432,15 @@
         "humanBase": "unitedCities",
         "mods": []
       },
+      "defaultEmpireFactionSID": {
+        "humanBase": "unitedCities",
+        "mods": []
+      },
       "Traders Guild": {
+        "humanBase": "unitedCities",
+        "mods": []
+      },
+      "1088-gamedata.base": {
         "humanBase": "unitedCities",
         "mods": []
       },
@@ -2349,7 +2450,23 @@
           "noble"
         ]
       },
+      "Imperial Lords": {
+        "humanBase": "unitedCities",
+        "mods": [
+          "noble"
+        ]
+      },
+      "1087-gamedata.base": {
+        "humanBase": "unitedCities",
+        "mods": [
+          "noble"
+        ]
+      },
       "Slave Traders": {
+        "humanBase": "unitedCities",
+        "mods": []
+      },
+      "1084-gamedata.base": {
         "humanBase": "unitedCities",
         "mods": []
       },
@@ -2357,11 +2474,27 @@
         "humanBase": "unitedCities",
         "mods": []
       },
+      "14491-rebirth.mod": {
+        "humanBase": "unitedCities",
+        "mods": []
+      },
       "Holy Nation": {
         "humanBase": "holyNation",
         "mods": []
       },
+      "The Holy Nation": {
+        "humanBase": "holyNation",
+        "mods": []
+      },
+      "1083-gamedata.base": {
+        "humanBase": "holyNation",
+        "mods": []
+      },
       "Flotsam Ninjas": {
+        "humanBase": "holyNation",
+        "mods": []
+      },
+      "49377-rebirth.mod": {
         "humanBase": "holyNation",
         "mods": []
       },
@@ -2371,10 +2504,23 @@
           "outlaw"
         ]
       },
+      "42022-rebirth.mod": {
+        "humanBase": "holyNation",
+        "mods": [
+          "outlaw"
+        ]
+      },
       "Shek Kingdom": {
         "mods": []
       },
+      "11624-Dialogue (10).mod": {
+        "mods": []
+      },
       "Western Hive": {
+        "hiveBase": "westernHive",
+        "mods": []
+      },
+      "18000-gamedata.base": {
         "hiveBase": "westernHive",
         "mods": []
       },
@@ -2382,7 +2528,16 @@
         "hiveBase": "southernHive",
         "mods": []
       },
+      "56777-Dialogue.mod": {
+        "hiveBase": "southernHive",
+        "mods": []
+      },
       "Swampers": {
+        "mods": [
+          "swamper"
+        ]
+      },
+      "41162-Dialogue.mod": {
         "mods": [
           "swamper"
         ]
@@ -2392,7 +2547,17 @@
           "swamper"
         ]
       },
+      "48814-Dialogue.mod": {
+        "mods": [
+          "swamper"
+        ]
+      },
       "Dust Bandits": {
+        "mods": [
+          "outlaw"
+        ]
+      },
+      "200-gamedata.base": {
         "mods": [
           "outlaw"
         ]
@@ -2402,7 +2567,17 @@
           "outlaw"
         ]
       },
+      "1305-gamedata.base": {
+        "mods": [
+          "outlaw"
+        ]
+      },
       "Reavers": {
+        "mods": [
+          "outlaw"
+        ]
+      },
+      "62805-rebirth.mod": {
         "mods": [
           "outlaw"
         ]
@@ -2410,12 +2585,28 @@
       "Tech Hunters": {
         "mods": []
       },
+      "1233-gamedata.base": {
+        "mods": []
+      },
       "Escaped Slaves": {
         "mods": [
           "slave"
         ]
       },
+      "Rebirth Slaves": {
+        "mods": [
+          "slave"
+        ]
+      },
+      "49392-rebirth.mod": {
+        "mods": [
+          "slave"
+        ]
+      },
       "Anti-Slavers": {
+        "mods": []
+      },
+      "58229-Dialogue.mod": {
         "mods": []
       }
     },

@@ -173,8 +173,11 @@ public sealed class DynamicNamesMod : IMod
         var names = new List<string>();
         foreach (var rec in db.OfType(FcsRecordType.Character))
         {
-            if (rec.GetBool("unique") && !string.IsNullOrWhiteSpace(rec.Name))
+            if (!rec.GetBool("unique")) continue;
+            if (!string.IsNullOrWhiteSpace(rec.Name))
                 names.Add(rec.Name);
+            if (!string.IsNullOrWhiteSpace(rec.BaseName) && !string.Equals(rec.BaseName, rec.Name, StringComparison.Ordinal))
+                names.Add(rec.BaseName);
         }
         _registry.AddBlocklistWords(names);
         int added = _registry.BlockSet.Count - before;
@@ -202,7 +205,24 @@ public sealed class DynamicNamesMod : IMod
         if (args.Count >= 4 && int.TryParse(args[3], out int parsed))
             count = Math.Clamp(parsed, 1, 32);
 
-        var route = _registry.ResolveSpawn(race, faction);
+        var rRec = _db?.OfType(FcsRecordType.Race).FirstOrDefault(r =>
+            r.StringId.Equals(race, StringComparison.OrdinalIgnoreCase)
+            || r.BaseName.Equals(race, StringComparison.OrdinalIgnoreCase)
+            || r.Name.Equals(race, StringComparison.OrdinalIgnoreCase));
+        var fRec = faction.Length > 0
+            ? _db?.OfType(FcsRecordType.Faction).FirstOrDefault(r =>
+                r.StringId.Equals(faction, StringComparison.OrdinalIgnoreCase)
+                || r.BaseName.Equals(faction, StringComparison.OrdinalIgnoreCase)
+                || r.Name.Equals(faction, StringComparison.OrdinalIgnoreCase))
+            : null;
+        var route = _registry.ResolveSpawn(
+            rRec?.BaseName ?? race,
+            fRec?.BaseName ?? faction,
+            null,
+            rRec?.StringId,
+            rRec?.Name ?? race,
+            fRec?.StringId,
+            fRec?.Name ?? faction);
         var culture = _registry.PrepareCulture(route.CultureId, route.Modifiers);
         var rng = new SplitMix64((ulong)Environment.TickCount64 ^ 0x517CC1B727220A95UL);
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -313,7 +333,11 @@ sealed class DynamicNamesSystem(
 
             if (!ShouldRename(world, cold, out var record)) continue;
 
+            string? raceId = cold.Race?.StringId;
+            string? raceBaseName = !string.IsNullOrEmpty(raceId) ? db.Find(raceId)?.BaseName : null;
             string? raceName = cold.Race?.Name;
+            string? factionId = FactionId(cold.Faction);
+            string? factionBaseName = !string.IsNullOrEmpty(factionId) ? db.Find(factionId)?.BaseName : null;
             string? factionName = FactionName(cold.Faction);
             var gender = cold.Appearance?.Female == true ? NameGender.Female : NameGender.Male;
 
@@ -332,7 +356,7 @@ sealed class DynamicNamesSystem(
                 extraMods.Add("veteran");
             }
 
-            var route = registry.ResolveSpawn(raceName, factionName, extraMods);
+            var route = registry.ResolveSpawn(raceBaseName ?? raceName, factionBaseName ?? factionName, extraMods, raceId, raceName, factionId, factionName);
             var culture = registry.PrepareCulture(route.CultureId, route.Modifiers);
             ulong seed = Rng.Hash(world.Seed, packedId ^ ((ulong)cold.SpawnedTick * 0x9E3779B97F4A7C15UL), rngPurpose);
             var rng = new SplitMix64(seed);
@@ -411,11 +435,16 @@ sealed class DynamicNamesSystem(
         if (!record.GetBool("named")) return false;
         if (record.GetBool("unique")) return false;
 
-        // Preserve custom template names that expand /GENNAME/ tokens (e.g. "Trader /GENNAME/").
-        if (record.Name.Contains('/')) return false;
+        // Preserve custom template names that expand /GENNAME/ tokens (e.g. "Trader /GENNAME/") without tripping on translation word-swaps.
+        if ((!string.IsNullOrEmpty(record.BaseName) && record.BaseName.Contains('/'))
+            || (!string.IsNullOrEmpty(record.Name) && record.Name.Contains("/GENNAME/", StringComparison.OrdinalIgnoreCase)))
+            return false;
 
         return true;
     }
+
+    string? FactionId(int factionIndex) =>
+        (uint)factionIndex < (uint)population.Factions.Count ? population.Factions[factionIndex].Id : null;
 
     string? FactionName(int factionIndex) =>
         (uint)factionIndex < (uint)population.Factions.Count ? population.Factions[factionIndex].Name : null;
