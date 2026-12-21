@@ -159,10 +159,24 @@ public sealed class NameRegistry
         }
     }
 
-    public SpawnRoute ResolveSpawn(string? raceName, string? factionName, IReadOnlyList<string>? extraMods = null)
+    public SpawnRoute ResolveSpawn(string? raceName, string? factionName, IReadOnlyList<string>? extraMods = null) =>
+        ResolveSpawn(raceName, factionName, extraMods, null, null, null, null);
+
+    public SpawnRoute ResolveSpawn(
+        string? raceName,
+        string? factionName,
+        IReadOnlyList<string>? extraMods,
+        string? raceId,
+        string? fallbackRaceName,
+        string? factionId,
+        string? fallbackFactionName)
     {
+        string rId = string.IsNullOrWhiteSpace(raceId) ? "" : raceId.Trim();
         string race = string.IsNullOrWhiteSpace(raceName) ? "" : raceName.Trim();
+        string rAlt = string.IsNullOrWhiteSpace(fallbackRaceName) ? "" : fallbackRaceName.Trim();
+        string fId = string.IsNullOrWhiteSpace(factionId) ? "" : factionId.Trim();
         string faction = string.IsNullOrWhiteSpace(factionName) ? "" : factionName.Trim();
+        string fAlt = string.IsNullOrWhiteSpace(fallbackFactionName) ? "" : fallbackFactionName.Trim();
 
         string defaultCulture = PickDefaultCulture();
         string defaultGroup = string.IsNullOrEmpty(_routing.DefaultRaceGroup) ? "default" : _routing.DefaultRaceGroup;
@@ -171,53 +185,77 @@ public sealed class NameRegistry
         string raceGroup = defaultGroup;
         string raceTrace = $"default -> {cultureId} ({raceGroup})";
 
-        if (race.Length > 0)
+        if (rId.Length > 0 && _routing.RaceExact.TryGetValue(rId, out var rById))
         {
-            if (_routing.RaceExact.TryGetValue(race, out var rEx))
+            if (!string.IsNullOrEmpty(rById.Culture)) cultureId = rById.Culture;
+            raceGroup = rById.RaceGroup;
+            raceTrace = $"id \"{rId}\" -> {cultureId} ({raceGroup})";
+        }
+        else if (race.Length > 0 && _routing.RaceExact.TryGetValue(race, out var rEx))
+        {
+            if (!string.IsNullOrEmpty(rEx.Culture)) cultureId = rEx.Culture;
+            raceGroup = rEx.RaceGroup;
+            raceTrace = $"exact \"{race}\" -> {cultureId} ({raceGroup})";
+        }
+        else if (rAlt.Length > 0 && !string.Equals(rAlt, race, StringComparison.OrdinalIgnoreCase) && _routing.RaceExact.TryGetValue(rAlt, out var rAltEx))
+        {
+            if (!string.IsNullOrEmpty(rAltEx.Culture)) cultureId = rAltEx.Culture;
+            raceGroup = rAltEx.RaceGroup;
+            raceTrace = $"exact \"{rAlt}\" -> {cultureId} ({raceGroup})";
+        }
+        else if (race.Length > 0 || rAlt.Length > 0)
+        {
+            for (int i = 0; i < _routing.RaceKeywords.Count; i++)
             {
-                if (!string.IsNullOrEmpty(rEx.Culture)) cultureId = rEx.Culture;
-                raceGroup = rEx.RaceGroup;
-                raceTrace = $"exact \"{race}\" -> {cultureId} ({raceGroup})";
-            }
-            else
-            {
-                for (int i = 0; i < _routing.RaceKeywords.Count; i++)
+                var rule = _routing.RaceKeywords[i];
+                string? hit = (race.Length > 0 ? FindKeyword(race, rule.Match) : null)
+                    ?? (rAlt.Length > 0 && !string.Equals(rAlt, race, StringComparison.OrdinalIgnoreCase) ? FindKeyword(rAlt, rule.Match) : null);
+                if (hit is not null)
                 {
-                    var rule = _routing.RaceKeywords[i];
-                    string? hit = FindKeyword(race, rule.Match);
-                    if (hit is not null)
-                    {
-                        if (!string.IsNullOrEmpty(rule.Culture)) cultureId = rule.Culture;
-                        raceGroup = rule.RaceGroup;
-                        raceTrace = $"keyword \"{hit}\" -> {cultureId} ({raceGroup})";
-                        break;
-                    }
+                    if (!string.IsNullOrEmpty(rule.Culture)) cultureId = rule.Culture;
+                    raceGroup = rule.RaceGroup;
+                    raceTrace = $"keyword \"{hit}\" -> {cultureId} ({raceGroup})";
+                    break;
                 }
             }
         }
 
         FactionRule? fRule = null;
-        string factionTrace = faction.Length > 0 ? $"unmapped \"{faction}\"" : "none";
-        if (faction.Length > 0)
+        string factionLabel = faction.Length > 0 ? faction : (fAlt.Length > 0 ? fAlt : fId);
+        string factionTrace = factionLabel.Length > 0 ? $"unmapped \"{factionLabel}\"" : "none";
+        if (fId.Length > 0 && _routing.FactionExact.TryGetValue(fId, out var fById))
         {
-            if (_routing.FactionExact.TryGetValue(faction, out var fEx))
+            fRule = fById;
+            factionTrace = $"id \"{fId}\"";
+        }
+        else if (faction.Length > 0 && _routing.FactionExact.TryGetValue(faction, out var fEx))
+        {
+            fRule = fEx;
+            factionTrace = $"exact \"{faction}\"";
+        }
+        else if (faction.StartsWith("The ", StringComparison.OrdinalIgnoreCase) && _routing.FactionExact.TryGetValue(faction[4..].TrimStart(), out var fNoThe))
+        {
+            fRule = fNoThe;
+            factionTrace = $"exact \"{faction}\"";
+        }
+        else if (fAlt.Length > 0 && !string.Equals(fAlt, faction, StringComparison.OrdinalIgnoreCase) && _routing.FactionExact.TryGetValue(fAlt, out var fAltEx))
+        {
+            fRule = fAltEx;
+            factionTrace = $"exact \"{fAlt}\"";
+        }
+        else if (faction.Length > 0 || fAlt.Length > 0)
+        {
+            for (int i = 0; i < _routing.FactionKeywords.Count; i++)
             {
-                fRule = fEx;
-                factionTrace = $"exact \"{faction}\"";
-            }
-            else
-            {
-                for (int i = 0; i < _routing.FactionKeywords.Count; i++)
+                var rule = _routing.FactionKeywords[i];
+                if (rule.Match is null) continue;
+                string? hit = (faction.Length > 0 ? FindKeyword(faction, rule.Match) : null)
+                    ?? (fAlt.Length > 0 && !string.Equals(fAlt, faction, StringComparison.OrdinalIgnoreCase) ? FindKeyword(fAlt, rule.Match) : null);
+                if (hit is not null)
                 {
-                    var rule = _routing.FactionKeywords[i];
-                    if (rule.Match is null) continue;
-                    string? hit = FindKeyword(faction, rule.Match);
-                    if (hit is not null)
-                    {
-                        fRule = rule;
-                        factionTrace = $"keyword \"{hit}\"";
-                        break;
-                    }
+                    fRule = rule;
+                    factionTrace = $"keyword \"{hit}\"";
+                    break;
                 }
             }
         }

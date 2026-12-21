@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Enabled"
+msgstr "启用"
+
+msgid "Generate culture- and faction-aware names for newly spawned named characters."
+msgstr "为新出现的有名角色生成符合其文化和派系的名字。"
+
+msgid "Auto slave modifier"
+msgstr "自动奴隶修饰"
+
+msgid "Apply the slave naming modifier when a spawned character starts enslaved."
+msgstr "角色出现时已是奴隶的，为其名字加上奴隶修饰。"
+
+msgid "Veteran leader threshold"
+msgstr "老兵首领门槛"
+
+msgid "Minimum melee attack for a squad leader to receive the veteran epithet modifier (0 disables)."
+msgstr "小队首领获得老兵绰号所需的最低近战攻击（0 为关闭）。"
+
+msgid "Outsource titles"
+msgstr "称号单独显示"
+
+msgid "When Unintrusive Character Titles is active, apply titles (such as Lord/Lady or veteran epithets) as display titles instead of baking them into the character's base name."
+msgstr "启用 Unintrusive Character Titles 时，称号（如“老爷”“夫人”或老兵绰号）作为显示称号出现，而不写进角色的名字本身。"
+
+msgid "Log generated names"
+msgstr "记录生成的名字"
+
+msgid "Write each generated name and its culture route to the game log."
+msgstr "将每个生成的名字及其文化来源写入游戏日志。"

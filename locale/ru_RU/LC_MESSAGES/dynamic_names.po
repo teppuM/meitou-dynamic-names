@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Generate culture- and faction-aware names for newly spawned named characters."
+msgstr "Давать новым именным персонажам имена с учётом их народа и фракции."
+
+msgid "Auto slave modifier"
+msgstr "Метка раба"
+
+msgid "Apply the slave naming modifier when a spawned character starts enslaved."
+msgstr "Применять к имени метку раба, если персонаж появляется в рабстве."
+
+msgid "Veteran leader threshold"
+msgstr "Порог для ветерана"
+
+msgid "Minimum melee attack for a squad leader to receive the veteran epithet modifier (0 disables)."
+msgstr "Минимальная атака в ближнем бою, при которой командир отряда получает прозвище ветерана (0 отключает)."
+
+msgid "Outsource titles"
+msgstr "Титулы отдельно"
+
+msgid "When Unintrusive Character Titles is active, apply titles (such as Lord/Lady or veteran epithets) as display titles instead of baking them into the character's base name."
+msgstr "Если включён Unintrusive Character Titles, титулы (например, «Лорд», «Леди» или прозвища ветеранов) показываются отдельными титулами, а не вписываются в само имя персонажа."
+
+msgid "Log generated names"
+msgstr "Записывать имена в журнал"
+
+msgid "Write each generated name and its culture route to the game log."
+msgstr "Записывать каждое созданное имя и выбранный для него народ в журнал игры."

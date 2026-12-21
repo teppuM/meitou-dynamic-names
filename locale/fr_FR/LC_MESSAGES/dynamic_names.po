@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Enabled"
+msgstr "Activé"
+
+msgid "Generate culture- and faction-aware names for newly spawned named characters."
+msgstr "Donne aux personnages nommés qui apparaissent des noms adaptés à leur culture et à leur faction."
+
+msgid "Auto slave modifier"
+msgstr "Marque d'esclave automatique"
+
+msgid "Apply the slave naming modifier when a spawned character starts enslaved."
+msgstr "Applique la marque d'esclave au nom quand un personnage apparaît déjà esclave."
+
+msgid "Veteran leader threshold"
+msgstr "Seuil de chef vétéran"
+
+msgid "Minimum melee attack for a squad leader to receive the veteran epithet modifier (0 disables)."
+msgstr "Attaque au corps à corps minimale pour qu'un chef d'escouade reçoive un surnom de vétéran (0 désactive)."
+
+msgid "Outsource titles"
+msgstr "Titres séparés"
+
+msgid "When Unintrusive Character Titles is active, apply titles (such as Lord/Lady or veteran epithets) as display titles instead of baking them into the character's base name."
+msgstr "Quand Unintrusive Character Titles est actif, les titres (comme Seigneur ou Dame, ou les surnoms de vétéran) sont affichés comme titres au lieu d'être inscrits dans le nom du personnage."
+
+msgid "Log generated names"
+msgstr "Journaliser les noms"
+
+msgid "Write each generated name and its culture route to the game log."
+msgstr "Écrit chaque nom créé et sa culture dans le journal du jeu."

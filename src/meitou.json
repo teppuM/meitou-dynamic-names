@@ -1,7 +1,7 @@
 {
   "id": "dynamic-names",
   "apiVersion": 4,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "assemblies": [ "DynamicNames.dll" ],
   "entry": "DynamicNames.DynamicNamesMod",
   "dependencies": [

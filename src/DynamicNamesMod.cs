@@ -80,6 +80,7 @@ public sealed class DynamicNamesMod : IMod
     {
         _log = context.Log;
         _db = context.Data;
+        context.AddTranslations("dynamic_names");
         var settings = new DynamicNamesSettings();
         context.AddSettings(settings);
 
@@ -173,8 +174,11 @@ public sealed class DynamicNamesMod : IMod
         var names = new List<string>();
         foreach (var rec in db.OfType(FcsRecordType.Character))
         {
-            if (rec.GetBool("unique") && !string.IsNullOrWhiteSpace(rec.Name))
+            if (!rec.GetBool("unique")) continue;
+            if (!string.IsNullOrWhiteSpace(rec.Name))
                 names.Add(rec.Name);
+            if (!string.IsNullOrWhiteSpace(rec.BaseName) && !string.Equals(rec.BaseName, rec.Name, StringComparison.Ordinal))
+                names.Add(rec.BaseName);
         }
         _registry.AddBlocklistWords(names);
         int added = _registry.BlockSet.Count - before;
@@ -313,7 +317,11 @@ sealed class DynamicNamesSystem(
 
             if (!ShouldRename(world, cold, out var record)) continue;
 
+            string? raceId = cold.Race?.StringId;
+            string? raceBaseName = !string.IsNullOrEmpty(raceId) ? db.Find(raceId)?.BaseName : null;
             string? raceName = cold.Race?.Name;
+            string? factionId = FactionId(cold.Faction);
+            string? factionBaseName = !string.IsNullOrEmpty(factionId) ? db.Find(factionId)?.BaseName : null;
             string? factionName = FactionName(cold.Faction);
             var gender = cold.Appearance?.Female == true ? NameGender.Female : NameGender.Male;
 
@@ -332,7 +340,7 @@ sealed class DynamicNamesSystem(
                 extraMods.Add("veteran");
             }
 
-            var route = registry.ResolveSpawn(raceName, factionName, extraMods);
+            var route = registry.ResolveSpawn(raceBaseName ?? raceName, factionBaseName ?? factionName, extraMods, raceId, raceName, factionId, factionName);
             var culture = registry.PrepareCulture(route.CultureId, route.Modifiers);
             ulong seed = Rng.Hash(world.Seed, packedId ^ ((ulong)cold.SpawnedTick * 0x9E3779B97F4A7C15UL), rngPurpose);
             var rng = new SplitMix64(seed);
@@ -411,11 +419,14 @@ sealed class DynamicNamesSystem(
         if (!record.GetBool("named")) return false;
         if (record.GetBool("unique")) return false;
 
-        // Preserve custom template names that expand /GENNAME/ tokens (e.g. "Trader /GENNAME/").
-        if (record.Name.Contains('/')) return false;
+        // Preserve custom template names that expand /GENNAME/ tokens (e.g. "Trader /GENNAME/") without tripping on translation word-swaps.
+        if (record.BaseName.Contains('/') || record.Name.Contains("/GENNAME/", StringComparison.OrdinalIgnoreCase)) return false;
 
         return true;
     }
+
+    string? FactionId(int factionIndex) =>
+        (uint)factionIndex < (uint)population.Factions.Count ? population.Factions[factionIndex].Id : null;
 
     string? FactionName(int factionIndex) =>
         (uint)factionIndex < (uint)population.Factions.Count ? population.Factions[factionIndex].Name : null;
