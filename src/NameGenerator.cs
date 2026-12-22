@@ -32,8 +32,13 @@ public readonly record struct GeneratedName(
 
 public sealed class NameGenerator
 {
-    static bool IsVowel(char c) => c is 'a' or 'e' or 'i' or 'o' or 'u' or 'y';
-    static bool IsHard(char c) => c is 'b' or 'c' or 'd' or 'g' or 'k' or 'p' or 'q' or 't';
+    static bool IsVowel(char c) => c is 'a' or 'e' or 'i' or 'o' or 'u' or 'y'
+        or 'а' or 'е' or 'ё' or 'и' or 'о' or 'у' or 'ы' or 'э' or 'ю' or 'я';
+    static bool IsHard(char c) => c is 'b' or 'c' or 'd' or 'g' or 'k' or 'p' or 'q' or 't'
+        or 'б' or 'г' or 'д' or 'к' or 'п' or 'т' or 'ц' or 'ч';
+
+    // Chinese characters, kana and hangul: each is a syllable of its own, so the letter rules (vowels, clusters) say nothing about them.
+    static bool IsSyllable(char c) => c is >= '\u3040' and <= '\u9FFF' or >= '\uAC00' and <= '\uD7AF';
 
     static bool HasTripleLetter(ReadOnlySpan<char> s)
     {
@@ -59,8 +64,9 @@ public sealed class NameGenerator
         }
 
         if (i <= 0 || i >= j.Length) return true;
+        if (IsSyllable(j[i - 1]) || IsSyllable(j[i])) return b.AsSpan().IndexOfAny(a) < 0;
         if (!harsh && IsHard(j[i - 1]) && IsHard(j[i])) return false;
-        if (j[i - 1] == j[i] && j[i] is 'i' or 'u' or 'y') return false;
+        if (j[i - 1] == j[i] && j[i] is 'i' or 'u' or 'y' or 'и' or 'у' or 'ы' or 'а' or 'е' or 'о' or 'э' or 'ю' or 'я') return false;
 
         if (!IsVowel(j[i - 1]) && !IsVowel(j[i]))
         {
@@ -125,8 +131,12 @@ public sealed class NameGenerator
         return false;
     }
 
-    static bool IsBlocked(IReadOnlySet<string> blockSet, string full, List<string> tokens)
+    static bool IsBlocked(IReadOnlySet<string> blockSet, IReadOnlyList<string> parts, string full, List<string> tokens)
     {
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (full.Contains(parts[i], StringComparison.OrdinalIgnoreCase)) return true;
+        }
         if (blockSet.Contains(full)) return true;
         for (int i = 0; i < tokens.Count; i++)
         {
@@ -216,6 +226,7 @@ public sealed class NameGenerator
                 else
                 {
                     if (!m.Raw && !SeamOk(a, b, m.Harsh)) continue;
+                    if (culture.IsPairBlocked(a, b)) continue;
                     if (string.Equals(a, b, StringComparison.OrdinalIgnoreCase)) continue;
                     name = a + b.ToLowerInvariant();
                 }
@@ -274,7 +285,7 @@ public sealed class NameGenerator
 
                 string word = cp.Collapse && hl.Length > 0 && tl.Length > 0 && hl[^1] == tl[0]
                     ? h + tl[1..]
-                    : h + tl;
+                    : h + cp.Sep + tl;
                 if (HasTripleLetter(word)) continue;
 
                 sb.Append(word);
@@ -380,7 +391,7 @@ public sealed class NameGenerator
             }
 
             string full = sb.ToString();
-            if (IsBlocked(registry.BlockSet, full, tokens)) continue;
+            if (IsBlocked(registry.BlockSet, registry.BlockedParts, full, tokens)) continue;
 
             bool near = false;
             for (int i = 0; i < emergent.Count; i++)

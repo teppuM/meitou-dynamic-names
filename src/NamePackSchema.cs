@@ -51,6 +51,8 @@ public sealed class CompoundSpec
     public List<string> Head { get; init; } = [];
     public List<string> Tail { get; init; } = [];
     public bool Collapse { get; init; }
+    /// <summary>Written between head and tail ("Red", " ", "stone"); empty joins them into one word.</summary>
+    public string Sep { get; init; } = "";
 }
 
 public sealed class ComponentDef
@@ -156,7 +158,11 @@ public sealed class NamePack
     public string PackId { get; init; } = "custom";
     public string PackName { get; init; } = "";
     public bool ReplaceAll { get; init; }
+    /// <summary>The game language this pack is for ("ru_RU", or "ru" for any Russian); null loads in every language.</summary>
+    public string? Language { get; init; }
     public List<string> Blocklist { get; init; } = [];
+    /// <summary>Letters no generated name may hold anywhere, for words that joined syllables spell by accident.</summary>
+    public List<string> BlockedParts { get; init; } = [];
     public Dictionary<string, List<string>> Categories { get; init; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, CultureOverlayDef> Cultures { get; init; } = new(StringComparer.Ordinal);
     public Dictionary<string, CultureOverlayDef> Modifiers { get; init; } = new(StringComparer.Ordinal);
@@ -166,6 +172,19 @@ public sealed class NamePack
 
 public static class NamePackParser
 {
+    /// <summary>
+    /// Whether a pack for <paramref name="packLanguage"/> loads in a game showing <paramref name="gameLanguage"/>: always without a language,
+    /// else on the same code, or on the same language when the pack names no country ("zh" loads in "zh_CN").
+    /// </summary>
+    public static bool LanguageMatches(string? packLanguage, string gameLanguage)
+    {
+        if (string.IsNullOrEmpty(packLanguage)) return true;
+        string pack = packLanguage.Replace('-', '_');
+        string game = gameLanguage.Replace('-', '_');
+        if (string.Equals(pack, game, StringComparison.OrdinalIgnoreCase)) return true;
+        return !pack.Contains('_') && game.StartsWith(pack + "_", StringComparison.OrdinalIgnoreCase);
+    }
+
     static readonly JsonDocumentOptions DocOptions = new()
     {
         AllowTrailingCommas = true,
@@ -185,6 +204,7 @@ public static class NamePackParser
             PackId = GetString(root, "packId") ?? "custom",
             PackName = GetString(root, "packName") ?? "",
             ReplaceAll = GetBool(root, "replaceAll", false),
+            Language = GetString(root, "language") is { Length: > 0 } lang ? lang : null,
         };
 
         if (root.TryGetProperty("blocklist", out var bl) && bl.ValueKind == JsonValueKind.Array)
@@ -195,6 +215,9 @@ public static class NamePackParser
                     pack.Blocklist.Add(s);
             }
         }
+
+        if (root.TryGetProperty("blockedParts", out var bp))
+            pack.BlockedParts.AddRange(ReadStringList(bp).Where(s => s.Length > 0));
 
         if (root.TryGetProperty("categories", out var cats) && cats.ValueKind == JsonValueKind.Object)
         {
@@ -400,6 +423,7 @@ public static class NamePackParser
                     Head = cp.TryGetProperty("head", out var h) ? ReadStringOrList(h) : [],
                     Tail = cp.TryGetProperty("tail", out var t) ? ReadStringOrList(t) : [],
                     Collapse = GetBool(cp, "collapse", false),
+                    Sep = GetString(cp, "sep") ?? "",
                 }
             };
         }

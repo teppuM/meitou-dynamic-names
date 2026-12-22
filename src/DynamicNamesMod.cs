@@ -71,6 +71,7 @@ public sealed class DynamicNamesMod : IMod
     public const string ModId = "dynamic-names";
 
     readonly NameRegistry _registry = new();
+    readonly string _language = Meitou.Localisation.Loc.Language.Code;
     Action<string>? _log;
     GameDatabase? _db;
 
@@ -124,6 +125,11 @@ public sealed class DynamicNamesMod : IMod
         try
         {
             var pack = NamePackParser.Parse(json);
+            if (!NamePackParser.LanguageMatches(pack.Language, _language))
+            {
+                _log?.Invoke($"Skipped pack '{pack.PackId}' from {sourceLabel}: it is for {pack.Language}, and the game shows {_language}.");
+                return true;
+            }
             _registry.MergePack(pack);
             if (pack.ReplaceAll && _db is not null && _log is not null)
                 SeedUniqueCharactersBlocklist(_db, _log);
@@ -150,19 +156,29 @@ public sealed class DynamicNamesMod : IMod
             .ThenBy(p => Path.GetFileName(p), StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-        int loaded = 0;
+        var packs = new List<(string File, NamePack Pack)>();
         foreach (var file in files)
         {
             try
             {
                 var pack = NamePackParser.Parse(File.ReadAllText(file));
-                _registry.MergePack(pack);
-                loaded++;
+                if (NamePackParser.LanguageMatches(pack.Language, _language)) packs.Add((Path.GetFileName(file), pack));
             }
             catch (Exception ex)
             {
                 logError($"Failed to load pack '{Path.GetFileName(file)}': {ex.Message}");
             }
+        }
+
+        // The mod's own packs, then other packs, and in each group the ones for the game's language last, so they win over what they translate.
+        int loaded = 0;
+        foreach (var (file, pack) in packs
+            .OrderBy(p => p.File.StartsWith("base-pack.", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+            .ThenBy(p => p.Pack.Language is null ? 0 : 1))
+        {
+            _registry.MergePack(pack);
+            loaded++;
+            if (pack.Language is not null) log($"Names are in {pack.Language}, from {file}.");
         }
 
         log($"Loaded {loaded} name pack(s): {_registry.CultureCount} cultures, {_registry.ModifierCount} modifiers, {_registry.BlockSet.Count} blocked names.");

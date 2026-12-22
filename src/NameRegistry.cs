@@ -64,6 +64,7 @@ public sealed class NameRegistry
 {
     readonly HashSet<string> _blockSet = new(StringComparer.OrdinalIgnoreCase);
     readonly List<string> _canonWords = [];
+    readonly List<string> _blockedParts = [];
     readonly Dictionary<string, HashSet<string>> _categories = new(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string, CultureOverlayDef> _cultures = new(StringComparer.Ordinal);
     readonly Dictionary<string, CultureOverlayDef> _modifiers = new(StringComparer.Ordinal);
@@ -74,6 +75,7 @@ public sealed class NameRegistry
 
     public IReadOnlySet<string> BlockSet => _blockSet;
     public IReadOnlyList<string> CanonWords => _canonWords;
+    public IReadOnlyList<string> BlockedParts => _blockedParts;
     public int CultureCount => _cultures.Count;
     public int ModifierCount => _modifiers.Count;
 
@@ -81,6 +83,7 @@ public sealed class NameRegistry
     {
         _blockSet.Clear();
         _canonWords.Clear();
+        _blockedParts.Clear();
         _categories.Clear();
         _categorySets = [];
         _cultures.Clear();
@@ -100,6 +103,7 @@ public sealed class NameRegistry
         if (pack.ReplaceAll) Clear();
 
         AddBlocklistWords(pack.Blocklist);
+        _blockedParts.AddRange(pack.BlockedParts);
 
         foreach (var (key, words) in pack.Categories)
         {

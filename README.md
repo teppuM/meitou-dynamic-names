@@ -11,6 +11,16 @@ A MeitouClient code mod that replaces Kenshi's flat random name lists (`namesM.t
 - **Extensible and setting-neutral JSON packs:** Drop additional `.json` packs into the mod's `packs/` folder (loaded alphabetically after `base-pack.json`), or register packs from another code mod via `DynamicNamesMod.RegisterPack` / `RegisterPackJson`. A total conversion can set `"replaceAll": true` to wipe the vanilla base pack, set `"defaultCulture"` / `"defaultRaceGroup"` in `"routing"`, and use generic `"groupBases": { "<raceGroup>": "<cultureId>" }` on faction rules (with `humanBase` / `hiveBase` kept as v1 aliases).
 - **In-game console preview:** Run `dynnames <race> [faction] [any|female|male] [count]` in the dev console to test routing and sample names.
 
+- **Names in the game's own letters:** In a Russian game the names are written in Cyrillic, and in a Simplified Chinese game in Chinese characters, as the original game's own name lists are. French, Spanish, and every other language use the English pack, again as the original does.
+
+## Name packs and languages
+A pack can name the game language it is for. Without `"language"` it loads in every language.
+
+- `"language": "ru_RU"` loads the pack only when the game runs in that language. A code without a country (`"ru"`) loads for every variant of it. Packs for the game's language load after the general ones, so they win over what they translate: redefine the same culture and modifier ids and leave the routing out, as `packs/base-pack.ru_RU.json` and `packs/base-pack.zh_CN.json` do.
+- `"blockedParts": ["..."]` lists letters no generated name may hold anywhere, for words that joined syllables spell by accident. `"blocklist"` refuses whole names.
+- `"compound": { "head": "...", "tail": "...", "sep": " " }` writes `sep` between the two words (empty by default).
+- The seam rules know Latin and Cyrillic vowels and consonants. Chinese, Japanese, and Korean characters join freely, except that a name never repeats a character of its first part.
+
 ## Settings (Mods page)
 - **Enabled:** Master switch (default: On).
 - **Auto slave modifier:** Applies the `slave` modifier when a spawned character starts enslaved (default: On).
