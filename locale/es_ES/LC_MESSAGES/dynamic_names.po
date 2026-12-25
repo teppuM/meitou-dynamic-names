@@ -10,6 +10,12 @@ msgstr "Activado"
 msgid "Generate culture- and faction-aware names for newly spawned named characters."
 msgstr "Genera nombres acordes con la cultura y la facción para los personajes con nombre que aparecen."
 
+msgid "Character editor name rolls"
+msgstr "Nombres en el editor de personajes"
+
+msgid "Use Dynamic Names when clicking the new-name button in the character editor."
+msgstr "Usa Dynamic Names al pulsar el botón de nuevo nombre en el editor de personajes."
+
 msgid "Auto slave modifier"
 msgstr "Marca de esclavo automática"
 

@@ -3,6 +3,8 @@
 # The settings window's labels and hints. The generated names themselves are not translated here.
 Enabled ¦ Включено ¦ Activé ¦ Activado ¦ 启用
 Generate culture- and faction-aware names for newly spawned named characters. ¦ Давать новым именным персонажам имена с учётом их народа и фракции. ¦ Donne aux personnages nommés qui apparaissent des noms adaptés à leur culture et à leur faction. ¦ Genera nombres acordes con la cultura y la facción para los personajes con nombre que aparecen. ¦ 为新出现的有名角色生成符合其文化和派系的名字。
+Character editor name rolls ¦ Имена в редакторе персонажей ¦ Tirages de nom dans l'éditeur ¦ Nombres en el editor de personajes ¦ 角色编辑器随机起名
+Use Dynamic Names when clicking the new-name button in the character editor. ¦ Использовать Dynamic Names при нажатии кнопки нового имени в редакторе персонажей. ¦ Utilise Dynamic Names lors d'un clic sur le bouton de nouveau nom dans l'éditeur de personnage. ¦ Usa Dynamic Names al pulsar el botón de nuevo nombre en el editor de personajes. ¦ 在角色编辑器中点击随机起名按钮时使用 Dynamic Names。
 Auto slave modifier ¦ Метка раба ¦ Marque d'esclave automatique ¦ Marca de esclavo automática ¦ 自动奴隶修饰
 Apply the slave naming modifier when a spawned character starts enslaved. ¦ Применять к имени метку раба, если персонаж появляется в рабстве. ¦ Applique la marque d'esclave au nom quand un personnage apparaît déjà esclave. ¦ Aplica la marca de esclavo al nombre cuando un personaje aparece ya esclavizado. ¦ 角色出现时已是奴隶的，为其名字加上奴隶修饰。
 Veteran leader threshold ¦ Порог для ветерана ¦ Seuil de chef vétéran ¦ Umbral de líder veterano ¦ 老兵首领门槛

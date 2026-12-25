@@ -24,11 +24,13 @@
     <Reference Include="Meitou.Simulation" HintPath="$(MeitouBin)Meitou.Simulation.dll" Private="false" />
     <Reference Include="Meitou.Core" HintPath="$(MeitouBin)Meitou.Core.dll" Private="false" />
     <Reference Include="Meitou.Data" HintPath="$(MeitouBin)Meitou.Data.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(MeitouBin)0Harmony.dll" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../packs/*.json" Link="packs/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../locale/**/*.po" Link="locale/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

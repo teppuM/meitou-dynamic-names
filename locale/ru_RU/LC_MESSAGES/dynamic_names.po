@@ -10,6 +10,12 @@ msgstr "Включено"
 msgid "Generate culture- and faction-aware names for newly spawned named characters."
 msgstr "Давать новым именным персонажам имена с учётом их народа и фракции."
 
+msgid "Character editor name rolls"
+msgstr "Имена в редакторе персонажей"
+
+msgid "Use Dynamic Names when clicking the new-name button in the character editor."
+msgstr "Использовать Dynamic Names при нажатии кнопки нового имени в редакторе персонажей."
+
 msgid "Auto slave modifier"
 msgstr "Метка раба"
 

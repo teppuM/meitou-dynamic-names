@@ -10,6 +10,12 @@ msgstr "启用"
 msgid "Generate culture- and faction-aware names for newly spawned named characters."
 msgstr "为新出现的有名角色生成符合其文化和派系的名字。"
 
+msgid "Character editor name rolls"
+msgstr "角色编辑器随机起名"
+
+msgid "Use Dynamic Names when clicking the new-name button in the character editor."
+msgstr "在角色编辑器中点击随机起名按钮时使用 Dynamic Names。"
+
 msgid "Auto slave modifier"
 msgstr "自动奴隶修饰"
 

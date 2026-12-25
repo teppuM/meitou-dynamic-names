@@ -1,5 +1,8 @@
+using System.Reflection;
 using System.Runtime.CompilerServices;
+using HarmonyLib;
 using Meitou.Data;
+using Meitou.Data.Characters;
 using Meitou.Data.Fcs;
 using Meitou.Data.Gameplay;
 using Meitou.Data.Gameplay.Bodies;
@@ -16,6 +19,9 @@ public sealed class DynamicNamesSettings
 {
     [Setting("Enabled", Hint = "Generate culture- and faction-aware names for newly spawned named characters.")]
     public bool Enabled { get; set; } = true;
+
+    [Setting("Character editor name rolls", Hint = "Use Dynamic Names when clicking the new-name button in the character editor.")]
+    public bool CharacterEditorRolls { get; set; } = true;
 
     [Setting("Auto slave modifier", Hint = "Apply the slave naming modifier when a spawned character starts enslaved.")]
     public bool AutoSlaveModifier { get; set; } = true;
@@ -70,6 +76,8 @@ public sealed class DynamicNamesMod : IMod
 {
     public const string ModId = "dynamic-names";
 
+    static volatile EditorNameRoller? s_editorRoller;
+
     readonly NameRegistry _registry = new();
     readonly string _language = Meitou.Localisation.Loc.Language.Code;
     Action<string>? _log;
@@ -99,12 +107,76 @@ public sealed class DynamicNamesMod : IMod
             _ => new DynamicNamesSystem(_registry, settings, db, pop, purpose, log, titleBridge),
             SystemAnchor.End);
 
+        TryPatchCharacterEditorNames(context, settings);
+
         context.AddConsoleCommand(
             "dynnames",
-            "dynnames <race> [faction] [any|female|male] [count]",
-            "Preview Dynamic Names routing and generated names (use quotes for multi-word race/faction).",
+            "dynnames <race> [faction|--editor] [any|female|male] [count]",
+            "Preview Dynamic Names routing and generated names (pass --editor as the second argument to preview character editor rolls).",
             cmd => RunPreviewCommand(cmd.Arguments));
     }
+
+    void TryPatchCharacterEditorNames(ModContext context, DynamicNamesSettings settings)
+    {
+        try
+        {
+            var editorNamesType = typeof(IMod).Assembly.GetType("Meitou.Game.Editor.EditorNames", throwOnError: false);
+            if (editorNamesType is null)
+                return;
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+            var drawMethod = editorNamesType.GetMethod(
+                "Draw",
+                flags,
+                binder: null,
+                [typeof(CharacterDraft), typeof(string), typeof(int)],
+                modifiers: null);
+
+            if (drawMethod is not null && drawMethod.ReturnType != typeof(void))
+                drawMethod = null;
+
+            bool hasSeedArg = drawMethod is not null;
+            if (drawMethod is null)
+            {
+                foreach (var candidate in editorNamesType.GetMethods(flags))
+                {
+                    if (!string.Equals(candidate.Name, "Draw", StringComparison.Ordinal)) continue;
+                    if (candidate.ReturnType != typeof(void)) continue;
+                    var ps = candidate.GetParameters();
+                    if (ps.Length >= 1 && ps[0].ParameterType == typeof(CharacterDraft))
+                    {
+                        drawMethod = candidate;
+                        hasSeedArg = ps.Length >= 3 && ps[2].ParameterType == typeof(int);
+                        break;
+                    }
+                }
+            }
+
+            if (drawMethod is null)
+            {
+                context.Log("Character editor name-roll target not found on this engine build; leaving default name pool active.");
+                return;
+            }
+
+            s_editorRoller = new EditorNameRoller(_registry, settings, context.Data, context.Log);
+            var prefixMethod = typeof(DynamicNamesMod).GetMethod(
+                hasSeedArg ? nameof(EditorNamesDrawWithSeedPrefix) : nameof(EditorNamesDrawPrefix),
+                BindingFlags.Static | BindingFlags.NonPublic)!;
+
+            context.Harmony.Patch(drawMethod, prefix: new HarmonyMethod(prefixMethod));
+            context.Log("Hooked character editor new-name button.");
+        }
+        catch (Exception ex)
+        {
+            context.Log($"Could not hook character editor new-name button ({ex.Message}); leaving default name pool active.");
+        }
+    }
+
+    static bool EditorNamesDrawWithSeedPrefix(CharacterDraft __0, int __2) =>
+        s_editorRoller is not { } roller || !roller.TryRoll(__0, (ulong)(uint)__2);
+
+    static bool EditorNamesDrawPrefix(CharacterDraft __0) =>
+        s_editorRoller is not { } roller || !roller.TryRoll(__0, 0UL);
 
     public bool RegisterPack(string jsonPath)
     {
@@ -205,10 +277,11 @@ public sealed class DynamicNamesMod : IMod
     string RunPreviewCommand(IReadOnlyList<string> args)
     {
         if (args.Count == 0)
-            return "Usage: dynnames <race> [faction] [any|female|male] [count]";
+            return "Usage: dynnames <race> [faction|--editor] [any|female|male] [count]";
 
         string race = args[0];
         string faction = args.Count >= 2 ? args[1] : "";
+        bool editorMode = faction.Equals("--editor", StringComparison.OrdinalIgnoreCase);
         var gender = NameGender.Any;
         if (args.Count >= 3)
         {
@@ -222,11 +295,54 @@ public sealed class DynamicNamesMod : IMod
         if (args.Count >= 4 && int.TryParse(args[3], out int parsed))
             count = Math.Clamp(parsed, 1, 32);
 
-        var route = _registry.ResolveSpawn(race, faction);
-        var culture = _registry.PrepareCulture(route.CultureId, route.Modifiers);
         var rng = new SplitMix64((ulong)Environment.TickCount64 ^ 0x517CC1B727220A95UL);
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var samples = new List<string>(count);
+
+        if (editorMode)
+        {
+            GameRecord? raceRec = null;
+            if (_db is not null)
+            {
+                raceRec = _db.Find(race) is { Type: FcsRecordType.Race } byId ? byId : null;
+                if (raceRec is null)
+                {
+                    foreach (var rec in _db.OfType(FcsRecordType.Race))
+                    {
+                        if (string.Equals(rec.BaseName, race, StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(rec.Name, race, StringComparison.OrdinalIgnoreCase))
+                        {
+                            raceRec = rec;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            var cultures = _registry.ResolveEditorCultures(
+                raceRec?.BaseName ?? race,
+                raceRec?.StringId,
+                raceRec?.Name ?? race);
+            if (cultures.Count == 0)
+                return $"Editor cultures for '{race}': none";
+
+            for (int i = 0; i < count; i++)
+            {
+                string cid = cultures[rng.NextInt(cultures.Count)];
+                var resolved = _registry.PrepareCulture(cid, []);
+                if (NameGenerator.Generate(_registry, resolved, gender, ref rng, seen) is { } res)
+                {
+                    seen.Add(res.Display);
+                    samples.Add(res.Display);
+                }
+            }
+
+            return $"Editor cultures for '{race}': [{string.Join(", ", cultures)}]\n"
+                + string.Join(", ", samples);
+        }
+
+        var route = _registry.ResolveSpawn(race, faction);
+        var culture = _registry.PrepareCulture(route.CultureId, route.Modifiers);
 
         for (int i = 0; i < count; i++)
         {
@@ -244,6 +360,119 @@ public sealed class DynamicNamesMod : IMod
     }
 }
 
+sealed class EditorNameRoller(
+    NameRegistry registry,
+    DynamicNamesSettings settings,
+    GameDatabase db,
+    Action<string> log)
+{
+    const int MaxEditorNameLength = 30;
+    const int RecentHistoryLimit = 64;
+
+    readonly object _gate = new();
+    readonly Queue<string> _recentOrder = new();
+    readonly HashSet<string> _recentSet = new(StringComparer.OrdinalIgnoreCase);
+    ulong _rollCounter;
+    bool _loggedFault;
+
+    public bool TryRoll(CharacterDraft? draft, ulong seedEntropy)
+    {
+        if (draft is null || !settings.Enabled || !settings.CharacterEditorRolls || registry.CultureCount == 0)
+            return false;
+
+        try
+        {
+            var race = draft.Race;
+            if (race is null)
+                return false;
+
+            string? raceId = race.StringId;
+            string? raceBaseName = !string.IsNullOrEmpty(raceId) ? (db.Find(raceId)?.BaseName ?? race.BaseName) : race.BaseName;
+            string? raceName = race.Name;
+            var gender = draft.Female ? NameGender.Female : NameGender.Male;
+
+            var cultures = registry.ResolveEditorCultures(raceBaseName ?? raceName, raceId, raceName);
+            if (cultures.Count == 0)
+                return false;
+
+            string current = (draft.Name ?? "").Trim();
+            lock (_gate)
+            {
+                var exclude = DynamicNamesSystem.CopyPublishedUsedNames();
+                foreach (var recent in _recentSet)
+                    exclude.Add(recent);
+                if (current.Length > 0)
+                    exclude.Add(current);
+
+                ulong seed = seedEntropy
+                    ^ (++_rollCounter * 0x9E3779B97F4A7C15UL)
+                    ^ (ulong)Environment.TickCount64;
+                var rng = new SplitMix64(seed);
+
+                string? fallback = null;
+                string? fallbackCulture = null;
+
+                for (int attempt = 0; attempt < 16; attempt++)
+                {
+                    string cultureId = cultures[rng.NextInt(cultures.Count)];
+                    var culture = registry.PrepareCulture(cultureId, []);
+                    if (NameGenerator.Generate(registry, culture, gender, ref rng, exclude) is not { } generated)
+                        continue;
+
+                    string candidate = generated.Display.Trim();
+                    if (candidate.Length == 0 || candidate.Length > MaxEditorNameLength)
+                        continue;
+                    if (string.Equals(candidate, current, StringComparison.Ordinal))
+                        continue;
+
+                    fallback ??= candidate;
+                    fallbackCulture ??= cultureId;
+
+                    if (exclude.Contains(candidate))
+                        continue;
+
+                    ApplyChoice(draft, candidate, cultureId, raceName, gender);
+                    return true;
+                }
+
+                if (fallback is not null && fallbackCulture is not null)
+                {
+                    ApplyChoice(draft, fallback, fallbackCulture, raceName, gender);
+                    return true;
+                }
+
+                return false;
+            }
+        }
+        catch (Exception ex)
+        {
+            if (!_loggedFault)
+            {
+                _loggedFault = true;
+                log($"Character editor name roll faulted ({ex.Message}); falling back to default name pool.");
+            }
+            return false;
+        }
+    }
+
+    void ApplyChoice(CharacterDraft draft, string chosen, string cultureId, string? raceName, NameGender gender)
+    {
+        draft.Name = chosen;
+        if (_recentSet.Add(chosen))
+        {
+            _recentOrder.Enqueue(chosen);
+            while (_recentOrder.Count > RecentHistoryLimit)
+            {
+                string oldest = _recentOrder.Dequeue();
+                _recentSet.Remove(oldest);
+            }
+        }
+
+        if (settings.LogGeneratedNames)
+            log($"Editor name roll ({raceName ?? "?"}, {gender}) -> '{chosen}' [{cultureId}]");
+    }
+}
+
 sealed class DynamicNamesSystem(
     NameRegistry registry,
     DynamicNamesSettings settings,
@@ -256,7 +485,12 @@ sealed class DynamicNamesSystem(
 {
     const int SaveVersion = 1;
 
+    static volatile string[] s_publishedUsedNames = [];
+
     readonly HashSet<string> _usedNames = new(StringComparer.OrdinalIgnoreCase);
+
+    public static HashSet<string> CopyPublishedUsedNames() =>
+        new(s_publishedUsedNames, StringComparer.OrdinalIgnoreCase);
     readonly HashSet<ulong> _seenOnLastTick = [];
     readonly ConditionalWeakTable<CharacterCold, object> _processedCold = new();
     static readonly object ProcessedMarker = new();
@@ -311,6 +545,7 @@ sealed class DynamicNamesSystem(
         long minTick = _lastProcessedTick < 0 ? 0 : _lastProcessedTick;
         List<string>? extraMods = null;
         bool titlesApplied = false;
+        bool namesAdded = false;
 
         for (int slot = 0; slot < table.HighWater; slot++)
         {
@@ -372,6 +607,7 @@ sealed class DynamicNamesSystem(
 
                 cold.Name = outsourced ? generated.BaseName : generated.Display;
                 _usedNames.Add(generated.Display);
+                namesAdded = true;
 
                 if (settings.LogGeneratedNames)
                 {
@@ -384,6 +620,9 @@ sealed class DynamicNamesSystem(
 
         if (titlesApplied)
             titleBridge?.Flush(world);
+
+        if (namesAdded)
+            s_publishedUsedNames = [.. _usedNames];
 
         if (now > _lastProcessedTick)
         {
@@ -457,6 +696,7 @@ sealed class DynamicNamesSystem(
             if (table.Cold(slot) is { Name.Length: > 0 } cold)
                 _usedNames.Add(cold.Name);
         }
+        s_publishedUsedNames = [.. _usedNames];
     }
 
     public void Write(Stream stream)

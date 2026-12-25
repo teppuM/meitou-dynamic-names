@@ -71,6 +71,7 @@ public sealed class NameRegistry
     readonly List<string> _modifierOrder = [];
     readonly RoutingDef _routing = new();
     readonly Dictionary<string, ResolvedCulture> _cache = new(StringComparer.Ordinal);
+    readonly object _cacheLock = new();
     List<HashSet<string>> _categorySets = [];
 
     public IReadOnlySet<string> BlockSet => _blockSet;
@@ -95,7 +96,8 @@ public sealed class NameRegistry
         _routing.RaceKeywords.Clear();
         _routing.FactionExact.Clear();
         _routing.FactionKeywords.Clear();
-        _cache.Clear();
+        lock (_cacheLock)
+            _cache.Clear();
     }
 
     public void MergePack(NamePack pack)
@@ -149,7 +151,8 @@ public sealed class NameRegistry
         if (pack.Routing.FactionKeywords.Count > 0)
             _routing.FactionKeywords.InsertRange(0, pack.Routing.FactionKeywords);
 
-        _cache.Clear();
+        lock (_cacheLock)
+            _cache.Clear();
     }
 
     public void AddBlocklistWords(IEnumerable<string> words)
@@ -165,6 +168,38 @@ public sealed class NameRegistry
 
     public SpawnRoute ResolveSpawn(string? raceName, string? factionName, IReadOnlyList<string>? extraMods = null) =>
         ResolveSpawn(raceName, factionName, extraMods, null, null, null, null);
+
+    public IReadOnlyList<string> ResolveEditorCultures(string? raceName, string? raceId = null, string? fallbackRaceName = null)
+    {
+        var route = ResolveSpawn(raceName, null, null, raceId, fallbackRaceName, null, null);
+        if (string.IsNullOrEmpty(route.CultureId))
+            return [];
+
+        var list = new List<string> { route.CultureId };
+        if (_cultures.TryGetValue(route.CultureId, out var primary) && IsRootCulture(primary))
+        {
+            foreach (var rule in _routing.FactionExact.Values)
+                AddRootGroupCulture(list, rule, route.RaceGroup);
+            for (int i = 0; i < _routing.FactionKeywords.Count; i++)
+                AddRootGroupCulture(list, _routing.FactionKeywords[i], route.RaceGroup);
+        }
+
+        return list;
+    }
+
+    bool IsRootCulture(CultureOverlayDef def) =>
+        string.IsNullOrEmpty(def.Extends)
+        || (_cultures.TryGetValue(def.Extends, out var parent) && parent.Abstract);
+
+    void AddRootGroupCulture(List<string> list, FactionRule rule, string raceGroup)
+    {
+        if (!rule.GroupBases.TryGetValue(raceGroup, out var altId) || string.IsNullOrEmpty(altId))
+            return;
+        if (!_cultures.TryGetValue(altId, out var altDef) || altDef.Abstract || !IsRootCulture(altDef))
+            return;
+        if (!list.Contains(altId))
+            list.Add(altId);
+    }
 
     public SpawnRoute ResolveSpawn(
         string? raceName,
@@ -319,29 +354,32 @@ public sealed class NameRegistry
     public ResolvedCulture PrepareCulture(string cultureId, IReadOnlyList<string> modIds)
     {
         string key = modIds.Count == 0 ? cultureId : $"{cultureId}|{string.Join(",", modIds)}";
-        if (_cache.TryGetValue(key, out var cached))
-            return cached;
-
-        var culture = ResolveCultureBase(cultureId);
-        culture.BasePatterns = [.. culture.Given.Patterns];
-        culture.AppliedModifiers = [];
-
-        if (modIds.Count > 0)
+        lock (_cacheLock)
         {
-            for (int i = 0; i < _modifierOrder.Count; i++)
-            {
-                string mid = _modifierOrder[i];
-                if (!modIds.Contains(mid)) continue;
-                if (!culture.Accepts(mid)) continue;
-                if (!_modifiers.TryGetValue(mid, out var mod)) continue;
-                ApplyOverlay(culture, mod);
-                culture.AppliedModifiers.Add(mod.DisplayName ?? mid);
-            }
-        }
+            if (_cache.TryGetValue(key, out var cached))
+                return cached;
 
-        culture.CategorySets = _categorySets;
-        _cache[key] = culture;
-        return culture;
+            var culture = ResolveCultureBase(cultureId);
+            culture.BasePatterns = [.. culture.Given.Patterns];
+            culture.AppliedModifiers = [];
+
+            if (modIds.Count > 0)
+            {
+                for (int i = 0; i < _modifierOrder.Count; i++)
+                {
+                    string mid = _modifierOrder[i];
+                    if (!modIds.Contains(mid)) continue;
+                    if (!culture.Accepts(mid)) continue;
+                    if (!_modifiers.TryGetValue(mid, out var mod)) continue;
+                    ApplyOverlay(culture, mod);
+                    culture.AppliedModifiers.Add(mod.DisplayName ?? mid);
+                }
+            }
+
+            culture.CategorySets = _categorySets;
+            _cache[key] = culture;
+            return culture;
+        }
     }
 
     ResolvedCulture ResolveCultureBase(string id, HashSet<string>? seen = null)
