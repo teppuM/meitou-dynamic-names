@@ -1,3 +1,5 @@
+> **Moved:** Dynamic Names now lives in the shared [Kenshi Mods by Jame](https://github.com/teppuM/Kenshi-Mods-by-Jame/tree/main/dynamic-names) repository. Please report new issues on the [shared issue tracker](https://github.com/teppuM/Kenshi-Mods-by-Jame/issues) and find future releases on the [shared releases page](https://github.com/teppuM/Kenshi-Mods-by-Jame/releases).
+
 # Dynamic Names
 
 A MeitouClient code mod that replaces Kenshi's flat random name lists (`namesM.txt` / `namesF.txt` / `namesMF.txt`) with a deterministic, culture- and faction-aware procedural name generator driven by JSON packs.
